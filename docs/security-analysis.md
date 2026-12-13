@@ -71,10 +71,10 @@ address changes the broker's address to that address. The change does not set
 the `unseen` flag, so `send_all` then sends the letter, with the person's
 name and contact details, to the new address.
 
-We confirmed this with a broker at `somebroker@gmail.com` and the reply "This
+We confirmed this with a broker at `someone@gmail.com` and the reply "This
 mailbox is not monitored. Please send your request to
-stranger.person@gmail.com instead." After the reply, the broker's address was
-`stranger.person@gmail.com`.
+avery@gmail.com instead." After the reply, the broker's address was
+`avery@gmail.com`.
 
 `inbound.read_message` (`inbound.py:182`) has the same gap. It acts on a reply
 when the sender's domain is the broker's domain, but it does not exclude
