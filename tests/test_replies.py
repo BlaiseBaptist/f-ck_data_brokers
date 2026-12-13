@@ -549,6 +549,11 @@ class ReplyTests(FdbCase):
             'We have not found your request in our records.': 'unclear',
             'We did not find your request in our records.': 'unclear',
             'We did not find your email in our inbox. Please resend it.': 'unclear',
+            'We could not find any email address matching yours in our records.': 'no_record',
+            'We did not find an email address matching yours in our database, so we hold no data about you.': 'no_record',
+            "Thank you for your message. Our data is organised by professional email address and company domain, not by "
+            "name, and we could not find an email address or phone number in the body of your message. Please reply with "
+            "the email addresses and phone numbers you would like us to remove, written in the body of the email.": 'wants_details',
             'We did not find your request, but we did not find any records about you either.': 'no_record',
             'We have not found any records matching your details. To proceed, please send a copy of your government-issued ID.': 'wants_id',
             'We have not found any records. We cannot confirm whether we hold information under another email.': 'unclear',

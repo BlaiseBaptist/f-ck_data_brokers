@@ -159,8 +159,10 @@ HEDGED = r'\b(?:cannot|can ?not|can[\'’]?t|could ?n[o\'’]?t|unable to|not ab
 # "We have no record of receiving your request" is about the letter, not the person; "if no records are found, there is
 # nothing to delete" says what would happen. Neither says they hold nothing on you.
 NO_RECORD_OF_US = r'\bno (?:records?|trace) of (?:(?:your|the|a|an|any|this|our) )?(?:receiv|request|e-?mail|letter|message|correspondence|previous|prior|earlier)\w*\b[^.!?;]*|\bif\b[^,.!?;]*'
-# "We did not find your request in our records" is about the letter too (issue 137).
-NO_RECORD_OF_US += r'|\b(?:did|do|have|has|could) not (?:find|found|locate|located) (?:your|the|this|that|our|a|an|any) (?:request|e-?mail|letter|message|correspondence|ticket|submission)\w*\b[^.!?;,]*'
+# "We did not find your request in our records" is about the letter too (issue 137). "Your email" is the letter
+# only when it is looked for in an inbox; "we could not find your email address" is about the person.
+NO_RECORD_OF_US += (r'|\b(?:did|do|have|has|could) not (?:find|found|locate|located) (?:your|the|this|that|our|a|an|any) '
+                    r'(?:request|e-?mail(?=s? (?:in|to|into) (?:our|the|this|that) (?:inbox|mailbox))|letter|message|correspondence|ticket|submission)\w*\b[^.!?;,]*')
 NO_RECORD_OF_US += r'|\bunable to (?:find|locate) (?:your|the|this|that|our|a|an|any) (?:request|e-?mail(?! address)|letter|message|correspondence|ticket|submission)\b[^.!?;,]*'
 # "Your data has been deleted. For any future request, please use our online form" says how to ask next time; the
 # deletion is the answer (PR 105).
