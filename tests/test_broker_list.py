@@ -200,6 +200,18 @@ class BrokerListTests(FdbCase):
         self.assertFalse(tracker.prepare_forms(self.state))
         self.assertEqual([r['broker'] for r in tracker.prepare_forms(self.state, match='B2BHint')], ['more-b2bhint'])
 
+    def test_a_refresh_can_drop_a_brokers_special_subject(self):
+        registry.MORE_LIST = self.more
+        self.person('argentina')
+        key = 'more-riesgo-online'
+        entry = registry.read_more()[key]
+        roster.take(self.state, {key: entry})
+        self.assertIn('request_subject', self.state['brokers'][key])
+        del entry['request_subject']
+        roster.take(self.state, {key: entry})
+        request = tracker.prepare(self.state, match='Riesgo Online')[0]
+        self.assertIn(laws.LAW_NAME['ley_25326'], request['subject'])
+
     def test_a_seller_of_work_contacts_is_written_to_only_once_the_person_turns_it_on(self):  # issue 94
         registry.MORE_LIST = Path(self.folder.name, 'more.json')
         registry.MORE_LIST.write_text(json.dumps({'brokers': [
