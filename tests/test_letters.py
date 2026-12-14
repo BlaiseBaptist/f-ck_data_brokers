@@ -290,6 +290,27 @@ class LetterTests(FdbCase):
             self.assertEqual(laws.request_text('me_pdpl'), laws.LAW_TEXT['policy'])
             self.assertIn('Article 15(2)', laws.request_text('al_124'))
 
+    def test_central_america_and_caribbean_letters_and_reminders(self):
+        cases = [
+            ('costa_rica', 'Article 7', 'five business days', 30, 'PRODHAB'),
+            ('el_salvador', 'Article 12', 'Article 10', 30, 'ACE'),
+            ('nicaragua', 'Article 25', 'Article 26', 30, 'Dirección'),
+            ('panama', 'Article 15', 'cancellation', 30, 'ANTAI'),
+            ('dominican_republic', 'Article 71', 'removal or blocking', 30, 'court'),
+            ('jamaica', 'section 10', 'existing customer', 30, 'Information Commissioner'),
+            ('barbados', 'section 17(1)', '21-day period', 21, 'Data Protection Commissioner'),
+            ('bahamas', 'section 11', 'within 40 days', 40, 'Data Protection Commissioner'),
+        ]
+        for place, cite, scope, days, route in cases:
+            with self.subTest(place=place):
+                request = self.sent_request(place)
+                law = request['law']
+                self.assertIn(cite, request['body'])
+                self.assertIn(scope, templates.form_text(self.state['profile'], law, request['ref']))
+                self.assertEqual(request['due_at'] - request['sent_at'], days * laws.clock.DAY)
+                self.assertIn(route, laws.REGULATOR[law][0])
+                self.assertIn('https://', laws.REGULATOR[law][1])
+
     def test_new_jersey_quotes_the_data_privacy_act_and_its_forty_five_days(self):
         self.assertEqual(laws.PLACES['new_jersey'], ('New Jersey', 'njdpa'))
         self.assertEqual(list(laws.PLACES)[-1], 'other', 'the catch-all stays last')

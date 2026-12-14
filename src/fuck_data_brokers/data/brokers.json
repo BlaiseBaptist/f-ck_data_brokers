@@ -7235,6 +7235,24 @@
    "source": "reported, with evidence",
    "website": "https://www.tdb.co.jp"
   },
+  "more-todosbiz": {
+   "business": true,
+   "email": "",
+   "name": "TodosBiz",
+   "only": [
+    "bahamas",
+    "barbados",
+    "costa_rica",
+    "dominican_republic",
+    "el_salvador",
+    "jamaica",
+    "nicaragua",
+    "panama"
+   ],
+   "rights_url": "https://www.todosbiz.com/en/contact",
+   "source": "reported, with evidence",
+   "website": "https://www.todosbiz.com/en/"
+  },
   "more-tr-sor-du-patrimoine": {
    "email": "rgpd@tresordupatrimoine.fr",
    "name": "Trésor du Patrimoine",

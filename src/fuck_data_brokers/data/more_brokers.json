@@ -2612,6 +2612,24 @@
    ],
    "business": true,
    "checked": "2026-12-14"
+  },
+  {
+   "name": "TodosBiz",
+   "website": "https://www.todosbiz.com/en/",
+   "rights_url": "https://www.todosbiz.com/en/contact",
+   "evidence": "https://www.todosbiz.com/en/",
+   "only": [
+    "costa_rica",
+    "el_salvador",
+    "nicaragua",
+    "panama",
+    "dominican_republic",
+    "jamaica",
+    "barbados",
+    "bahamas"
+   ],
+   "business": true,
+   "checked": "2026-12-14"
   }
  ],
  "looked_at": {
@@ -2718,9 +2736,8 @@
   "CRIF Information Services Bahamas": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
   "EveryData ECCU": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
   "Caribbean Credit Bureau (CCB)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
-  "Yello Media Group (FindYello)": "Read 2026-11-29. Its privacy page turned the reader away, and the tool has no place for the Caribbean yet.",
+  "Yello Media Group (FindYello)": "Checked 2026-12-14. The privacy notice describes withdrawal of consent, but no specific route for removing a residential directory listing could be verified.",
   "TSTT / bmobile": "Read 2026-11-29. A phone company's directory: an unlisted number is asked of the phone company by its own customer.",
-  "TodosBiz": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
   "ServiYaPR": "Read 2026-11-29. A Puerto Rico directory of service businesses; its removal page is for business listings.",
   "First Advantage": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
   "Greenlight Background Checks": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",

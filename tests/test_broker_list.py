@@ -161,6 +161,22 @@ class BrokerListTests(FdbCase):
         self.assertEqual(kerko['email'], '')
         self.assertEqual(kerko['rights_url'], 'https://kerko.com/en/privacy')
 
+    def test_todosbiz_has_one_optional_route_for_its_supported_markets(self):
+        registry.MORE_LIST = self.more
+        key = 'more-todosbiz'
+        entry = registry.read_more()[key]
+        self.assertEqual(entry['rights_url'], 'https://www.todosbiz.com/en/contact')
+        self.assertEqual(entry['email'], '')
+        self.assertEqual(set(entry['only']), {'costa_rica', 'el_salvador', 'nicaragua', 'panama',
+                                              'dominican_republic', 'jamaica', 'barbados', 'bahamas'})
+        self.person('mexico')
+        roster.take(self.state, {key: entry})
+        self.assertFalse(tracker.prepare_forms(self.state, match='TodosBiz'))
+        self.state['profile']['place'] = 'jamaica'
+        self.assertFalse(tracker.prepare_forms(self.state))
+        roster.business(self.state, True)
+        self.assertEqual([r['broker'] for r in tracker.prepare_forms(self.state)], [key])
+
     def test_a_seller_of_work_contacts_is_written_to_only_once_the_person_turns_it_on(self):  # issue 94
         registry.MORE_LIST = Path(self.folder.name, 'more.json')
         registry.MORE_LIST.write_text(json.dumps({'brokers': [

@@ -57,6 +57,14 @@ PLACES = {
     'serbia': ('Serbia', 'rs_pdpl'),
     'ukraine': ('Ukraine', 'ua_2297'),
     'moldova': ('Moldova', 'md_195'),
+    'costa_rica': ('Costa Rica', 'cr_8968'),
+    'el_salvador': ('El Salvador', 'sv_144'),
+    'nicaragua': ('Nicaragua', 'ni_787'),
+    'panama': ('Panama', 'pa_81'),
+    'dominican_republic': ('Dominican Republic', 'do_172'),
+    'jamaica': ('Jamaica', 'jm_dpa'),
+    'barbados': ('Barbados', 'bb_dpa'),
+    'bahamas': ('The Bahamas', 'bs_dpa'),
     'other': ('Anywhere else', 'policy'),
 }
 US_PLACES = ('california', 'colorado', 'connecticut', 'delaware', 'indiana', 'iowa', 'kentucky', 'maryland', 'minnesota', 'montana', 'nebraska', 'new_hampshire', 'new_jersey', 'oregon', 'rhode_island', 'tennessee', 'texas', 'utah', 'virginia', 'us_other')  # every US choice: an entry for "another US state" names them all, and the US tips show for each
@@ -91,6 +99,9 @@ US_PLACES = ('california', 'colorado', 'connecticut', 'delaware', 'indiana', 'io
 # India: the DPDP Act, 2023, and the DPDP Rules, 2025, fix no time to erase; rule 14(3) puts an outer limit of ninety days on answering a grievance.
 # Taiwan: Article 13 gives 30 days for a decision on an Article 11 request, extendable by 30 with written reasons.
 # South Korea, Singapore and Hong Kong: 30 days is a reminder interval only.
+# Costa Rica: five business days to decide under Article 7. The tool waits 30 days before reminding.
+# Barbados: 21 days to stop direct marketing (section 17). The Bahamas: 40 days under section 11.
+# The Bahamas still lists the 2025 replacement as not in force. Check https://laws.bahamas.gov.bs/cms/legislation/acts_only/not-in-force.html before changing the letter.
 # Türkiye: thirty days at the latest (KVKK Article 13(2)). A complaint to the Board must follow within thirty days of the answer and in any case within sixty days of the request (Article 14(1)).
 DEADLINE_DAYS = {'ccpa': 45, 'njdpa': 45, 'vcdpa': 45, 'mncdpa': 45, 'ndpa': 45, 'nh_507h': 45, 'ocpa': 45, 'dpdpa': 45, 'mcdpa': 45, 'icdpa': 90, 'tx_541': 45, 'ucpa': 45, 'in_cdp': 45, 'ky_cdpa': 45, 'modpa': 45, 'ri_dtppa': 45, 'cpa': 45, 'ctdpa': 45, 'tipa': 45, 'us_other': 45, 'pipeda': 30, 'quebec': 30, 'gdpr': 30, 'uk_gdpr': 30, 'lgpd': 30, 'au_privacy': 30, 'nz_privacy': 35, 'fadp': 30, 'lfpdppp': 30, 'popia': 30, 'appi': 30,
                  'ley_19628': 30, 'ley_25326': 30, 'ley_1581': 30, 'lopdp_ec': 30, 'ley_29733': 30, 'ley_18331': 30, 'il_privacy': 30, 'dpdp': 30, 'kvkk': 30,
@@ -105,7 +116,15 @@ DEADLINE_DAYS = {'ccpa': 45, 'njdpa': 45, 'vcdpa': 45, 'mncdpa': 45, 'ndpa': 45,
                  'mk_lpdp': 30,
                  'rs_pdpl': 30,
                  'ua_2297': 30,
-                 'md_195': 30, 'policy': 30}
+                 'md_195': 30,
+                 'cr_8968': 30,
+                 'sv_144': 30,
+                 'ni_787': 30,
+                 'pa_81': 30,
+                 'do_172': 30,
+                 'jm_dpa': 30,
+                 'bb_dpa': 21,
+                 'bs_dpa': 40, 'policy': 30}
 
 LAW_NAME = {
     'ccpa': 'California Consumer Privacy Act deletion and opt-out request',
@@ -160,6 +179,14 @@ LAW_NAME = {
     'rs_pdpl': 'Serbia objection to direct advertising and erasure request',
     'ua_2297': 'Ukraine objection to processing of personal data',
     'md_195': 'Moldova direct marketing objection and erasure request',
+    'cr_8968': 'Costa Rica personal data access and deletion request',
+    'sv_144': 'El Salvador objection and cancellation request',
+    'ni_787': 'Nicaragua removal from advertising lists',
+    'pa_81': 'Panama access, cancellation and objection request',
+    'do_172': 'Dominican Republic removal from advertising databases',
+    'jm_dpa': 'Jamaica direct marketing objection',
+    'bb_dpa': 'Barbados written notice to stop direct marketing',
+    'bs_dpa': 'Bahamas request to stop using data for direct marketing',
     'policy': 'Deletion request under your privacy policy',
 }
 
@@ -231,6 +258,14 @@ LAW_TEXT = {
     'rs_pdpl': "Where Serbia's Law on Personal Data Protection applies, I object under Article 37 to processing my personal data for direct advertising, including related profiling. Please stop that processing. I withdraw any consent and request erasure under Article 30 of data that are no longer necessary or have no remaining lawful basis. Please identify any exception you rely on.",
     'ua_2297': "Where Ukraine's Law No. 2297-VI applies, I object under Article 8(2)(5) to processing my data for profiling, marketing or resale because it exposes me to unwanted contact and loss of control over my personal information. I withdraw any consent to that use. Under Article 8(2)(6), please destroy any personal data about me that you process unlawfully or that are inaccurate. Please explain the lawful basis for any continued processing.",
     'md_195': "Where Moldova's Law No. 195/2024 applies, I object under Article 21 to the use of my data for direct marketing and related profiling. Please stop processing my data for those purposes. I withdraw any consent. Under Article 17, please erase data where the purpose has ended, no other lawful basis remains after withdrawal or my marketing objection requires erasure, subject to the statutory exceptions.",
+    'cr_8968': "Where Costa Rica's Law No. 8968 applies, I withdraw any consent for marketing or disclosure of my personal data. Under Article 7 I request access to the data you hold about me and suppression of information held in breach of the law, including any data that are no longer necessary for the purpose for which they were collected. Please decide my request free of charge within five business days of receipt. If you keep any data, please explain why.",
+    'sv_144': "Where El Salvador's Law for the Protection of Personal Data (Decree No. 144) applies, I withdraw any consent to use my data for marketing. Under Article 12 I object to processing for commercial profiling and direct marketing. Under Article 10 I request deletion without undue delay where the data are no longer needed, processing is unlawful or consent was the basis and no other lawful ground remains. Please explain any exception or legal duty to block or retain the data.",
+    'ni_787': "Where Nicaragua's Law No. 787 applies, I request free access under Article 25 to my personal data in files used for advertising, promotions, offers or direct sales. I request removal of my data from those files. Under Article 26 I refuse further electronic advertising and promotions and withdraw any consent for them. Please confirm removal in writing.",
+    'pa_81': "Where Panama's Law No. 81 of 2019 applies, I exercise my rights under Article 15. Please tell me what data you hold about me, where you obtained them and for what purposes. I request cancellation of inaccurate, outdated or irrelevant personal data. I object to using or disclosing my personal data for marketing because this exposes my contact details to unsolicited approaches. I withdraw any consent for those purposes. Please explain any grounds for keeping or continuing to use the data.",
+    'do_172': "Where the Dominican Republic's Law No. 172-13 applies, under Article 71 I request the removal or blocking of my name in databases used for advertising, commercial prospecting and direct sales. I withdraw any consent to such use. Please confirm what you have done and remove any remaining marketing profile under your privacy policy.",
+    'jm_dpa': "Where Jamaica's Data Protection Act, 2020 applies, I object under section 10 to all use of my personal data for direct marketing and withdraw any consent I gave for that purpose. This objection also applies if you consider me an existing customer. Please stop all such communications and delete my marketing profile under your privacy policy.",
+    'bb_dpa': 'Where the Barbados Data Protection Act, 2019-29 applies, this is written notice under section 17(1). I require you to stop processing my personal data for direct marketing by the end of the 21-day period. I withdraw any consent to that use and ask you to delete my marketing profile under your privacy policy.',
+    'bs_dpa': 'Where the Data Protection (Privacy of Personal Information) Act of The Bahamas applies, this is a written request under section 11. Please erase my personal data kept solely for direct marketing. Where you also keep the data for another purpose, stop using them for direct marketing. Please do this as soon as possible and within 40 days of this request and notify me in writing.',
     'policy': 'Under your privacy policy and any privacy law that applies where I live, I request that you delete the personal information you hold about me, stop publishing it, and confirm the action taken or the reason it is declined.',
 }
 
@@ -291,6 +326,14 @@ REGULATOR = {
     'rs_pdpl': ("Serbia's Commissioner for Information of Public Importance and Personal Data Protection", 'Submit a complaint (pritužba) identifying the controller and the processing you dispute. Include your request and any answer. The Commissioner explains how to file at https://poverenik.rs/zastita-podataka/kako-da-ostvarite-svoja-prava/?script=lat .'),
     'ua_2297': ('the Ukrainian Parliament Commissioner for Human Rights', "Explain the reasons for your objection and include evidence of your request and any reply. Use the Commissioner's personal data guidance and contact options at https://ombudsman.gov.ua/en/zahist-personalnih-danih ."),
     'md_195': ("Moldova's National Centre for Personal Data Protection (CNPDCP)", "Use the Centre's complaint procedure at https://datepersonale.md/about/plingeri-si-petitii/ . Name the controller and describe your previous request and any response. Follow the instructions to sign and submit the complaint."),
+    'cr_8968': ("Costa Rica's Agencia de Protección de Datos de los Habitantes (PRODHAB)", 'Article 24 lets you complain to PRODHAB about a database that violates the law. Identify the database, the controller and the handling you dispute. Attach your request and any answer. See Articles 24 and 25 at https://www.tse.go.cr/pdf/normativa/leydeprotecciondelapersona.pdf .'),
+    'sv_144': ("El Salvador's Agencia de Ciberseguridad del Estado (ACE)", 'First exercise your rights with the organisation handling your data. The ACE provides forms at https://www.ace.gob.sv/page/formularios . If the controller refuses to process your withdrawal of consent, Article 31 allows a complaint to the supervisory authority. Include the refusal and your request.'),
+    'ni_787': ("Nicaragua's Dirección de Protección de Datos Personales", 'Article 48 of Law No. 787 describes a complaint by the affected person. Keep your request, proof of receipt and any reply. Check where and how to file locally before sending personal details. No current online filing service has been verified. See https://sajurin.enriquebolanos.org/docs/G-2012-03-29.pdf .'),
+    'pa_81': ("Panama's Autoridad Nacional de Transparencia y Acceso a la Información (ANTAI)", "Use ANTAI Smart CID on the Authority's website, or submit a formal written complaint by email or in person. The current filing options are listed at https://antai.gob.pa/preguntas-frecuentes-de-proteccion-de-datos-personales/ . Include your request, evidence of delivery and any reply."),
+    'do_172': ('the competent court in the Dominican Republic', 'Article 17 provides for a judicial habeas data action. Keep a copy of the original request and proof of delivery. Check the applicable court procedure locally before filing. A credit report dispute has a separate procedure under Article 25. See https://dgii.gov.do/transparencia/marcoLegal/Documents/Leyes/172-13.pdf .'),
+    'jm_dpa': ("Jamaica's Office of the Information Commissioner", 'Use the Data Subject Complaint form at https://oic.gov.jm/form/data-subject-complaint . Identify the controller and date of the incident, describe the complaint and provide the request you sent and any response you received.'),
+    'bb_dpa': ('the Data Protection Commissioner of Barbados', 'Contact the Data Protection Commission using the details at https://www.gov.bb/Departments/data-protection-commissioner . Include your notice, when you gave it and evidence of any continued marketing. Section 17(2) also allows an application to the High Court.'),
+    'bs_dpa': ('the Data Protection Commissioner of The Bahamas', "Use the Office's privacy complaint form at https://cdn.bahamas.gov.bs/tenant/tenantdataprotection/documents/All%20Documents/DPA-PrivacyComplaintForm-1-20240426033836.pdf . Identify the controller, describe the issue and how you would like it resolved, and keep copies of your request and any response."),
     'policy': ('', 'This tool has no complaint route configured for this location.'),
 }
 
