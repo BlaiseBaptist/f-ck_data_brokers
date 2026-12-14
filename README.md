@@ -189,6 +189,24 @@ The letter quotes the law of the place you live. You pick it once, in setup.
 | You live in | The letter quotes | Who takes complaints |
 |---|---|---|
 | California | California Consumer Privacy Act | California Privacy Protection Agency |
+| New Jersey | New Jersey Data Privacy Act | New Jersey Division of Consumer Affairs |
+| Virginia | Virginia Consumer Data Protection Act | Virginia Attorney General |
+| Minnesota | Minnesota Consumer Data Privacy Act | Minnesota Attorney General |
+| Nebraska | Nebraska Data Privacy Act | Nebraska Attorney General |
+| New Hampshire | RSA 507-H, Expectation of Privacy | New Hampshire Attorney General |
+| Oregon | Oregon Consumer Privacy Act | Oregon Department of Justice |
+| Delaware | Delaware Personal Data Privacy Act | Delaware Department of Justice |
+| Montana | Montana Consumer Data Privacy Act | Montana Office of Consumer Protection |
+| Iowa | Iowa Code chapter 715D | Iowa Attorney General |
+| Texas | Texas Business and Commerce Code chapter 541 | Texas Attorney General |
+| Utah | Utah Consumer Privacy Act | Utah Division of Consumer Protection |
+| Indiana | Indiana Code article 24-15, Consumer Data Protection | Indiana Attorney General |
+| Kentucky | KRS 367.3611 to 367.3629 | Kentucky Attorney General |
+| Maryland | Maryland Online Data Privacy Act | Maryland Attorney General's Consumer Protection Division |
+| Rhode Island | Rhode Island Data Transparency and Privacy Protection Act | Rhode Island Attorney General |
+| Colorado | Colorado Privacy Act | Colorado Attorney General |
+| Connecticut | Connecticut Data Privacy Act | Connecticut Attorney General |
+| Tennessee | Tennessee Information Protection Act | Tennessee Attorney General |
 | Another US state | Your state's privacy law | Your state attorney general |
 | Canada, outside Quebec | PIPEDA | Office of the Privacy Commissioner of Canada |
 | Quebec | Law 25 | Commission d'accès à l'information |
