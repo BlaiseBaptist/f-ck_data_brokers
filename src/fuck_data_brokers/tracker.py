@@ -91,6 +91,19 @@ def prepare_forms(state, limit=10, match=''):
     return prepare(state, limit, match, forms=True)
 
 
+def first_wait(law, sent):
+    """A reminder interval, not an exact legal deadline. Pause over the New Zealand summer break."""
+    days = laws.DEADLINE_DAYS[law]
+    if law == 'nz_privacy':
+        elapsed = 0
+        while days:
+            elapsed += 1
+            if '01-15' < clock.day(sent + elapsed * clock.DAY)[5:] < '12-25':
+                days -= 1
+        return elapsed
+    return days
+
+
 def mark_sent(state, refs):
     """Record what the person sent themselves. A reference stands for what waits to go for that request: its first
     letter or form, or its follow-up; REF:LABEL names one of several follow-ups waiting under it."""
@@ -104,7 +117,7 @@ def mark_sent(state, refs):
         if not pick and request and request['state'] in ('draft', 'form'):
             reminder = bool(request.get('reminded'))
             words = ('Reminder form' if reminder else 'Form') + ' submitted' if records.form_waiting(request) else 'Sent'
-            days = SILENCE_DAYS if reminder else laws.DEADLINE_DAYS[request['law']]
+            days = SILENCE_DAYS if reminder else first_wait(request['law'], clock.now())
             request.update(state='sent', sent_at=request['sent_at'] or clock.now(), due_at=clock.now() + days * clock.DAY, **({'reminded': clock.now()} if reminder else {}))
             records.log(request, words + '. They have until ' + clock.day(request['due_at']) + '.')
             done.append(ref)

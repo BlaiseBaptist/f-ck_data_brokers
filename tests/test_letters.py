@@ -12,7 +12,7 @@ from .support import FdbCase
 class LetterTests(FdbCase):
     def test_each_place_gets_its_own_law_and_the_letter_carries_no_street_address(self):
         cites = {'california': '1798.105', 'new_jersey': 'N.J.S.A. 56:8-166.10(a)(3)', 'virginia': 'section 59.1-577 A 3', 'minnesota': 'section 325M.14, subdivision 1, paragraph (d)', 'nebraska': 'section 87-1107(2)(c)', 'new_hampshire': 'RSA 507-H:4, I(c)', 'oregon': 'ORS 646A.574(1)(c)', 'delaware': 'section 12D-104(a)(3)', 'montana': 'MCA 30-14-2808(1)(c)', 'iowa': 'section 715D.3(1)(b)', 'texas': 'section 541.051(b)(3)', 'utah': 'section 13-61-201(2)', 'indiana': 'Ind. Code 24-15-3-1(b)(3)', 'kentucky': 'KRS 367.3615(2)(c)', 'maryland': 'section 14-4705(b)(4)', 'rhode_island': 'section 6-48.1-5(e)(2)', 'colorado': 'C.R.S. 6-1-1306(1)(d)', 'connecticut': 'section 42-518(a)(3)', 'tennessee': 'Tenn. Code Ann. 47-18-3304(a)(2)(C)', 'us_other': 'my state of residence', 'quebec': 'section 28.1', 'canada_other': 'Principle 4.3.8', 'eu': 'Article 17(1) of the General Data Protection Regulation',
-                 'uk': 'UK General Data Protection Regulation', 'brazil': 'Law No. 13,709/2018', 'australia': 'Australian Privacy Principle 7.6',
+                 'uk': 'UK General Data Protection Regulation', 'brazil': 'Law No. 13,709/2018', 'australia': 'Australian Privacy Principle 7.6', 'new_zealand': 'Privacy Act 2020',
                  'switzerland': 'Article 30 paragraph 2 letter b', 'mexico': 'Article 24 of Mexico', 'south_africa': 'section 11(3)(b)', 'japan': 'Article 27, paragraph (2)',
                  'chile': 'Law No. 19.628', 'argentina': 'Law No. 25,326', 'colombia': 'Law 1581 of 2012', 'ecuador': 'Organic Law on Personal Data Protection',
                  'peru': 'Law No. 29733', 'uruguay': 'Law No. 18,331', 'israel': 'section 17F(b)', 'india': 'section 12(3)', 'turkey': '6698 sayılı', 'other': 'your privacy policy'}
@@ -111,6 +111,31 @@ class LetterTests(FdbCase):
         steps = person.more(self.state)
         self.assertTrue(any('donotcall.gov.au' in step for step in steps) and any('idcare.org' in step for step in steps))
         self.assertTrue(all('National Do Not Call Registry' not in step and 'FTC' not in step for step in steps), 'no US advice for Australians')
+
+    def test_new_zealand_asks_for_access_and_claims_no_right_to_erasure_it_lacks(self):
+        self.assertEqual(laws.PLACES['new_zealand'], ('New Zealand', 'nz_privacy'))
+        self.assertEqual(list(laws.PLACES)[-1], 'other', 'the catch-all stays last')
+        request = self.sent_request('new_zealand')
+        for words in ('Privacy Act 2020', 'principle 6(1) in section 22', 'Section 44(1)', 'not later than 20 working days', 'IPP 3A(1)', 'section 25A', 'IPP 11(1)', 'IPP 9', 'section 4(1)(b)', 'section 4(3)(b)'):
+            self.assertIn(words, request['body'])
+        self.assertNotRegex(request['body'].lower(), r'right to (erasure|be forgotten|deletion)', 'New Zealand law gives no general right to erasure, so the letter claims none')
+        self.assertNotIn('General Data Protection Regulation', request['body'])
+        self.assertNotIn('Privacy Act 1988', request['body'], 'New Zealand is not Australia')
+        self.assertNotRegex(request['body'].lower(), r'free of charge|without charge', 'section 66 lets a private sector agency charge for making information available')
+        self.assertIn('section 74(1)(a)', laws.REGULATOR['nz_privacy'][1])
+        self.assertIn('30 working days', laws.REGULATOR['nz_privacy'][1])
+        self.assertIn('69(4)(a)', laws.REGULATOR['nz_privacy'][1])
+        self.assertEqual(tracker.first_wait('nz_privacy', 1797292800), 57)  # December 2026
+        self.assertEqual(tracker.first_wait('nz_privacy', 1780272000), 35)  # June 2026
+        replies.read_reply(self.state, request['ref'], 'Your request has been denied.')
+        tracker.mark_sent(self.state, [request['ref']])  # the answer went out; they refused again
+        notice = replies.read_reply(self.state, request['ref'], 'Your request has been denied.')['answer']
+        self.assertIn('Office of the Privacy Commissioner', notice['body'])
+        self.assertIn('privacy.org.nz/your-rights/making-a-complaint-to-the-privacy-commissioner', laws.REGULATOR['nz_privacy'][1])
+        person.set_profile(self.state, 'Sample Person', 'sample@example.com', 'Town', '', '', 'new_zealand')
+        steps = person.more(self.state)
+        self.assertTrue(any('marketing.org.nz' in step for step in steps) and any('ncsc.govt.nz' in step for step in steps) and any('Schedule 8' in step for step in steps))
+        self.assertTrue(all('donotcall.gov.au' not in step and 'oaic.gov.au' not in step and 'FTC' not in step for step in steps), 'no Australian or US advice for New Zealanders')
 
     def test_switzerland_and_mexico_quote_their_own_law_and_the_eea_shares_the_gdpr(self):
         self.assertEqual((laws.PLACES['switzerland'], laws.PLACES['mexico']), (('Switzerland', 'fadp'), ('Mexico', 'lfpdppp')))

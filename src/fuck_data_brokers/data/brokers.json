@@ -5496,6 +5496,16 @@
    "source": "reported, with evidence",
    "website": "https://www.cotality.com/au"
   },
+  "more-cotality-nz-corelogic-nz-formerly-corelogic": {
+   "email": "nz-privacy@cotality.com",
+   "name": "Cotality NZ (CoreLogic NZ Limited, formerly CoreLogic)",
+   "only": [
+    "new_zealand"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.cotality.com/nz"
+  },
   "more-courtrec-com": {
    "email": "support@courtrec.com",
    "name": "CourtRec.com",
@@ -6211,6 +6221,13 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.leadlists.com.au"
+  },
+  "more-leadsblue-leadsblue-com": {
+   "email": "contact@leadsblue.com",
+   "name": "LeadsBlue (leadsblue.com)",
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://leadsblue.com"
   },
   "more-legendmarketing": {
    "email": "datenschutz@legendmarketing.ch",
