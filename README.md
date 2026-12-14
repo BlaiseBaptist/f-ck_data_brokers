@@ -299,7 +299,23 @@ It gets the request made properly, answered, chased and escalated. You have to t
 
 In one file, `state.json`, in a folder called `.fuck_data_brokers` in your home directory. Letters waiting to be sent are in `outbox` beside it. Nothing is uploaded anywhere. Delete the folder and it is gone.
 
-To keep it somewhere else, set the `FDB_HOME` environment variable to a folder. One folder per person lets one copy of the tool look after a whole household: run it with each person's folder in turn, or give each person their own entry in your AI's MCP settings with `"env": {"FDB_HOME": "/path/to/their/folder"}`. The letters are written in that person's own name, so send them from that person's own mailbox.
+Set **`FDB_HOME`** before running the tool to choose a different folder for your records, drafts and pages. For example, on Linux or macOS, run
+
+```sh
+export FDB_HOME="$HOME/.local/share/fdb"
+python fuck_data_brokers.py status
+```
+
+In PowerShell, run
+
+```powershell
+$env:FDB_HOME = Join-Path $env:LOCALAPPDATA "fdb"
+python fuck_data_brokers.py status
+```
+
+These settings last for the current shell. Put the setting in your shell profile to keep it, and set it separately for scheduled runs or an MCP server. If you already use the tool, stop any scheduled runs and move the **whole** existing folder to the new location first. An empty folder starts a fresh record and can lead to duplicate letters. Check `status` before you send again.
+
+Use a separate folder for each person. For MCP, give each person an entry with `"env": {"FDB_HOME": "/path/to/their/folder"}`. Send each person's letters from their own mailbox.
 
 ## The broker list
 
