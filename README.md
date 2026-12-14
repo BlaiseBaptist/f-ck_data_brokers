@@ -351,6 +351,8 @@ These settings last for the current shell. Put the setting in your shell profile
 
 Use a separate folder for each person. For MCP, give each person an entry with `"env": {"FDB_HOME": "/path/to/their/folder"}`. Send each person's letters from their own mailbox.
 
+Give `FDB_HOME` the full path of a private folder you own. Use the actual folder and leave out symbolic links, Windows junctions and `..` steps. On Linux and macOS, an existing folder you select must have group and other write permissions turned off. The tool leaves its permissions alone.
+
 ## The broker list
 
 The list comes from official public registries, where companies have to register as data brokers:
@@ -430,6 +432,7 @@ python fuck_data_brokers.py persona run tractor
 - **Make your own.** `persona template` prints one to fill in, `persona add myfile.json` takes it in. A persona is a name and a list of pages, nothing else. Good ones are welcome as pull requests.
 - **Let it pile up.** Once is a blip. Put `persona run tractor` on a schedule; `persona status` shows what you have worn.
 - **It needs** Chrome, Edge, Brave or Chromium. It uses a separate browser profile of its own, so your everyday browser, cookies and logins are never touched.
+- **To choose a browser yourself**, set `FDB_BROWSER` to the full path of a browser you trust. Use the actual executable (a local `.exe` file on Windows). Leave out links and command-line options.
 - **It never** clicks, types, signs in or downloads, and it leaves alone any site whose robots file refuses automated visits.
 - **If the rules cannot be checked safely**, the persona skips the site. This includes sites that require an HTTPS proxy, point to a private address or redirect the robots request more than five times.
 

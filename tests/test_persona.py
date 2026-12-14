@@ -357,3 +357,44 @@ while True:
             with self.assertRaises(errors.Oops):
                 browser.find()
         self.assertTrue(storage.home().exists())
+
+    def test_browser_override_must_be_a_full_executable_path(self):
+        folder = Path(self.folder.name)
+        program = folder / 'Browser With Spaces.exe'
+        program.touch(mode=0o700)
+        with mock.patch.dict(os.environ, {'FDB_BROWSER': str(program)}):
+            self.assertEqual(browser.find(), (program.stem, str(program.resolve())))
+            (folder / 'nested').mkdir()
+            os.environ['FDB_BROWSER'] = str(folder / 'nested' / '..' / program.name)
+            with self.assertRaisesRegex(errors.Oops, 'FDB_BROWSER'):
+                browser.find()
+            previous = os.getcwd()
+            try:
+                os.chdir(folder)
+                os.environ['FDB_BROWSER'] = program.name
+                with self.assertRaisesRegex(errors.Oops, 'FDB_BROWSER'):
+                    browser.find()
+            finally:
+                os.chdir(previous)
+            other = folder / 'browser.cmd'
+            other.touch(mode=0o700 if os.name == 'nt' else 0o600)
+            os.environ['FDB_BROWSER'] = str(other)
+            with self.assertRaisesRegex(errors.Oops, 'FDB_BROWSER'):
+                browser.find()
+
+    def test_browser_lookup_skips_the_working_directory(self):
+        folder = Path(self.folder.name)
+        install = folder / 'installed'
+        install.mkdir()
+        name = 'test-browser' + ('.exe' if os.name == 'nt' else '')
+        for parent in (folder, install):
+            (parent / name).touch(mode=0o700)
+        browsers = {'Test': ('missing.exe', 'missing.app', ('test-browser',))}
+        previous = os.getcwd()
+        try:
+            os.chdir(folder)
+            with mock.patch.object(browser, 'NAMES', browsers), mock.patch.dict(os.environ, {
+                    'FDB_BROWSER': '', 'PATH': os.pathsep.join(['.', '', str(install)])}):
+                self.assertEqual(browser.find(), ('Test', str(install / name)))
+        finally:
+            os.chdir(previous)
