@@ -318,6 +318,8 @@ def our_letters(state, request):
     if request.get('sent_at'):
         letters += [templates.reminder_letter(profile, broker, law, request)[1]] + [templates.answer_letter(profile, broker, law, request, kind)[1] for kind in templates.ANSWERS]
         letters += [templates.final_notice(profile, broker, law, request)[1]] if laws.REGULATOR[law][0] else []
+        if request.get('partial_body'):
+            letters.append(request['partial_body'])
     return letters
 
 
@@ -337,6 +339,37 @@ def without_our_words(text, letters):
 
 
 SETTLED = {'done': 'it is deleted', 'no_record': 'they hold nothing on you'}  # what closes a request for good
+
+
+# A confirmation can name one of the addresses a broker was given and say nothing of the rest: "your request for
+# a****n@example.com is confirmed". The others may still be held, so they get one follow-up naming only them.
+ALL_ADDRESSES = r'\b(?:the |all |each of the |every )?(?:other )?(?:e-?mail )?addresses (?:you (?:named|listed|gave|provided|sent)|in your (?:message|request|letter|email))|\ball (?:of )?(?:your|the) (?:e-?mail )?addresses\b|\beach (?:e-?mail )?address\b'
+
+
+def names_address(text, address):
+    """Whether the reply names this address, written out or masked the way confirmation pages do (a****n@example.com)."""
+    local, _, domain = address.lower().partition('@')
+    if not local or not domain:
+        return False
+    flat = str(text).lower()
+    if re.search(r'(?<![\w.+-])' + re.escape(address.lower()) + r'(?![\w-]|\.[\w-])', flat):
+        return True
+    masked = re.escape(local[0]) + r'[*•x.]{2,}' + (re.escape(local[-1]) if len(local) > 1 else '') + '@' + re.escape(domain) + r'(?![\w-]|\.[\w-])'
+    return bool(re.search(r'(?<![\w.+-])' + masked, flat))
+
+
+def left_out(profile, theirs, original):
+    """The addresses a confirmation leaves out: those it does not name, when it names some of them and not all.
+    A reply naming none of them, or saying it covers every address given, leaves none out."""
+    given = person.lookup_emails(profile)
+    # Only names still on the profile and already in the sent letter may go back out.
+    listed = {line.split(': ', 1)[1].lower() for line in original.splitlines()
+              if line.strip().startswith(('Email address: ', 'Other email address: '))}
+    given = [a for a in given if a.lower() in listed]
+    named = [a for a in given if names_address(theirs, a)]
+    if len(given) < 2 or not named or len(named) == len(given) or re.search(ALL_ADDRESSES, str(theirs), re.I):
+        return []
+    return [a for a in given if a not in named]
 
 
 def read_reply(state, ref, text):
@@ -427,7 +460,21 @@ def read_reply(state, ref, text):
             result['meaning'] += (' Their reply also links a Google Form (' + ', '.join(set_aside) + '). Anyone can make one and it is not the form their record names, '
                                   'so I left it off your forms page. If you know it is theirs, run "checkform ' + ref + ' ' + set_aside[0] + '" to see what it asks first.')
     elif kind in ('done', 'no_record', 'bounced'):
-        request['state'] = kind
+        # A receipt often repeats just the sender. Only an actual outcome can be partial.
+        missing = (left_out(person.for_broker(profile, broker), theirs, request['body'])
+                   if kind in SETTLED and request['state'] not in SETTLED and request.get('sent_at')
+                   and broker.get('email') and request.get('via') != 'form'
+                   and 'partial' not in request['answers'] else [])
+        if missing:
+            subject, body = templates.partial_letter(profile, broker, request, kind, missing)
+            request['answers'].append('partial')
+            request.update(state='answered', partial_body=body)
+            result['meaning'] += ' They named only some of the addresses. One follow-up asks about the rest.'
+            draft = records.queue(state, profile, broker, ref, 'answer-partial', subject, body)
+            result['answer'] = {'to': broker['email'], 'subject': subject, 'body': body, 'draft': draft, 'kind': 'partial'}
+            records.log(request, 'Asked about the remaining email addresses.')
+        else:
+            request['state'] = kind
     elif kind == 'received':
         request['state'] = 'acknowledged' if request['state'] == 'sent' else request['state']
     elif kind in templates.ANSWERS:
