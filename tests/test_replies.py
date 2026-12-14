@@ -292,6 +292,27 @@ class ReplyTests(FdbCase):
         }.items():
             self.assertEqual(replies.classify(text), kind, text)
 
+    def test_if_you_would_like_further_information_see_our_policy_is_a_pointer_too(self):
+        # A broker's own wording, trimmed, name taken out. It said nothing was held, then pointed to its policy in a long
+        # sentence listing every right, and was read as "wants more details": the broker got an answer it never asked for.
+        wave = ('Following a verification of our database, we can confirm that we do not hold any personal data relating to you. '
+                'If you would like further information on how we process personal data, as well as the rights you have when your '
+                'personal data is processed (right of access, right to object, right to withdraw consent, right to rectification, '
+                'right to erasure, right to restriction of processing, the right to data portability and the right to lodge a '
+                'complaint with the Data Protection Authority) and how to exercise them, please refer to our data protection policy.')
+        self.assertEqual(replies.classify(wave), 'no_record')
+        self.assertNotEqual(replies.classify('If you would like further information on how we process personal data, please refer to our '
+                                             'data protection policy.'), 'wants_details')
+        self.assertNotEqual(replies.classify('If you wish to receive further information about your rights, please visit our privacy notice.'),
+                            'wants_details')
+        # A demand is still a demand.
+        for text in ('If you would like us to delete your data we need further information to locate you.',
+                     'If you would like further information to be removed, please provide your postal address.',
+                     'If you would like further information to be removed, please provide your postal address and see our policy.',
+                     'We hold no data about you. If you wish to receive further details, please send your postcode and then consult our policy.',
+                     'We require additional information before we can act. If you would like to know why, see our policy.'):
+            self.assertEqual(replies.classify(text), 'wants_details', text)
+
     def test_a_list_of_team_addresses_sends_the_letter_to_the_privacy_one(self):
         team = ('Thanks for reaching out! This inbox ( hello@{d} ) is not monitored. Please contact the right team below so we can help: '
                 'sales@{d} - Plans and pricing. billing@{d} - Invoices. support@{d} - Technical issues. {inbox}@{d} - Privacy questions, '
