@@ -168,10 +168,17 @@ class BrokerListTests(FdbCase):
         self.assertEqual(entry['rights_url'], 'https://www.todosbiz.com/en/contact')
         self.assertEqual(entry['email'], '')
         self.assertEqual(set(entry['only']), {'costa_rica', 'el_salvador', 'nicaragua', 'panama',
-                                              'dominican_republic', 'jamaica', 'barbados', 'bahamas'})
+                                              'dominican_republic', 'jamaica', 'barbados', 'bahamas',
+                                              'belize', 'guatemala', 'honduras', 'trinidad_tobago', 'guyana', 'suriname'})
         self.person('mexico')
         roster.take(self.state, {key: entry})
         self.assertFalse(tracker.prepare_forms(self.state, match='TodosBiz'))
+        for place in ('belize', 'guatemala', 'honduras', 'trinidad_tobago', 'guyana', 'suriname'):
+            self.state['profile']['place'] = place
+            request = tracker.prepare_forms(self.state, match='TodosBiz')[0]
+            self.assertEqual(request['law'], 'policy')
+            self.assertIn('your privacy policy', request['body'])
+            del self.state['requests'][request['ref']]
         self.state['profile']['place'] = 'jamaica'
         self.assertFalse(tracker.prepare_forms(self.state))
         roster.business(self.state, True)

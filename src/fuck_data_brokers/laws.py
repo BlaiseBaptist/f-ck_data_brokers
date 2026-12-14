@@ -65,6 +65,13 @@ PLACES = {
     'jamaica': ('Jamaica', 'jm_dpa'),
     'barbados': ('Barbados', 'bb_dpa'),
     'bahamas': ('The Bahamas', 'bs_dpa'),
+    # TodosBiz lists these markets. The location selects the directory without assuming a local legal right.
+    'belize': ('Belize', 'policy'),
+    'guatemala': ('Guatemala', 'policy'),
+    'honduras': ('Honduras', 'policy'),
+    'trinidad_tobago': ('Trinidad and Tobago', 'policy'),
+    'guyana': ('Guyana', 'policy'),
+    'suriname': ('Suriname', 'policy'),
     'other': ('Anywhere else', 'policy'),
 }
 US_PLACES = ('california', 'colorado', 'connecticut', 'delaware', 'indiana', 'iowa', 'kentucky', 'maryland', 'minnesota', 'montana', 'nebraska', 'new_hampshire', 'new_jersey', 'oregon', 'rhode_island', 'tennessee', 'texas', 'utah', 'virginia', 'us_other')  # every US choice: an entry for "another US state" names them all, and the US tips show for each

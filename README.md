@@ -186,7 +186,7 @@ A broker that refuses twice gets a final notice with seven days to act. After th
 
 ## Where it works
 
-The letter quotes the law of the place you live. You pick it once, in setup.
+Pick where you live in setup. The tool uses that choice to select local brokers and the wording of your request. Places marked **privacy policy** let you reach those brokers with a general request while local rights and complaint routes are still being checked.
 
 | You live in | The letter quotes | Who takes complaints |
 |---|---|---|
@@ -250,6 +250,12 @@ The letter quotes the law of the place you live. You pick it once, in setup.
 | Jamaica | [Data Protection Act, 2020](https://icta.gov.jm/wp-content/uploads/2025/10/The-Data-Protection-Act-2020-No.-7-July-10-2020.pdf), section 10 | Office of the Information Commissioner |
 | Barbados | [Data Protection Act, 2019-29](https://oag.gov.bb/attachments/Data%20Protection%20Act%2C%202019-29.pdf), section 17 | Data Protection Commissioner |
 | The Bahamas | [Data Protection (Privacy of Personal Information) Act](https://cdn.bahamas.gov.bs/tenant/tenantministryoffinance/documents/All%20Documents/DataProtectionAct2003-20240425052359.pdf), section 11 | Data Protection Commissioner |
+| Belize | The broker's own privacy policy | No route configured in this tool |
+| Guatemala | The broker's own privacy policy | No route configured in this tool |
+| Honduras | The broker's own privacy policy | No route configured in this tool |
+| Trinidad and Tobago | The broker's own privacy policy | No route configured in this tool |
+| Guyana | The broker's own privacy policy | No route configured in this tool |
+| Suriname | The broker's own privacy policy | No route configured in this tool |
 | Anywhere else | The broker's own privacy policy | No route configured in this tool |
 
 **In the EU, UK or Brazil?** The broker list comes from US registries, because the US is where brokers are made to register. Your law still reaches them: the GDPR covers a company outside the EU that offers services to people in the EU or tracks what they do there (Article 3(2)), the UK GDPR does the same for people in the UK (Article 3(2)), and Brazil's law covers a company that processes the data of people in Brazil (Article 3). Add any broker from your own country with the `add` command.

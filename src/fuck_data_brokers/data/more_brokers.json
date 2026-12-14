@@ -2626,7 +2626,13 @@
     "dominican_republic",
     "jamaica",
     "barbados",
-    "bahamas"
+    "bahamas",
+    "belize",
+    "guatemala",
+    "honduras",
+    "trinidad_tobago",
+    "guyana",
+    "suriname"
    ],
    "business": true,
    "checked": "2026-12-14"
