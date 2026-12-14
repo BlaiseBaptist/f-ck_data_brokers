@@ -10,10 +10,18 @@ from . import addresses, clock, errors, formcheck, inbound, laws, outbound, pers
 REPLY_RULES = [
     ('bounced', r'\b(?:undeliverable|delivery (?:status notification|has failed|failed|incomplete)|could ?n[o\']t be delivered|undelivered mail returned|failed permanently|host or domain name not found|address (?:not found|couldn\'?t be found)|mailbox (?:unavailable|not found|is full)|user unknown|no such (?:user|recipient|address)|recipient address rejected|mailer-daemon)\b'),
     ('done', r'\b(?:has|have) (?:now |since |already )?been (?:deleted|removed|erased|suppressed|opted out|processed|completed)\b|\b(?:we have|we\'ve) (?:now |since |already )?(?:deleted|removed|erased|suppressed|completed|processed|opted you out)\b|\bwe (?:deleted|removed|erased|suppressed)\b|\b(?:was|were) (?:deleted|removed|erased|suppressed)\b|\bsuccessfully (?:deleted|removed|opted|processed)\b|\brequest (?:is|has been) complete'),
+    ('use_form', r'\bto submit (?:a |your )?(?:data )?(?:deletion|privacy|removal) request,? (?:please )?click (?:on )?the following link\b'),
     ('click_link', r'\b(?:click|follow|open|use) (?:on )?(?:the|this) (?:following )?(?:link|button)\b|\bverification (?:link|code)\b|\b(?:verify|confirm) your e-?mail\b|\b(?:verify|confirm)\b[^.!?]{0,60}\b(?:link|button)\b'),
     ('wants_id', r'\b(?:government[- ]issued|photo id|driver\'?s licen[cs]e|passport|identity document|proof of identity|copy of (?:your )?id|notari[sz]ed|power of attorney)\b'),
+    ('wants_details', r'\b(?:(?:would you mind|could you|please|kindly)(?: please)? (?:provid(?:e|ing)(?: us with)?|send(?:ing)?(?: us)?|confirm(?:ing)?) (?:the |your )?|we (?:will )?(?:need|require) your )[^.!?;]{0,70}\b(?:post ?code|postal address)\b'),
     ('wants_details', r'\b(?:additional|more|further) (?:information|details|identifiers)\b|\b(?:insufficient|not (?:have )?(?:sufficient|enough)|(?:do|does) not have (?:sufficient|enough)) information\b|\bplease (?:provide|reply with|send)\b[^.!?]{0,80}\b(?:date of birth|address|phone|full name)\b'
                       r'|\bwe(?: will|[\'’]ll)? (?:need|require) (?:your|the|you to provide)\b[^.!?]{0,40}?\b(?:date of birth|address|phone|full name)\b'),
+    # A scoped search or one still in progress cannot settle the whole request.
+    ('no_record', r'\b(?:we )?do not hold (?:you|your personal data) on our database(?= *(?:[.!?;]|$))'
+                  r'|\b(?:do|does) not (?:have|hold) any (?:matching (?:records?|data|information)|personal (?:records?|data|information) (?:about|on|for|relating to) you)(?= *(?:[.!?;]|$))'
+                  r'|\b(?:am|was|been) unable to (?:locate|find) any (?:matching )?(?:personal )?(?:records?|data|information)\b(?: to erase| (?:matching|relating to) (?:your details|the details provided))?(?= *(?:[.!?;]|$))'
+                  r'|\bno evidence of (?:pii|personal data) (?:data )?processing based on the information supplied\b'),
+    ('done', r'\b(?:this|your request) (?:was|has been) actioned(?: on \d[\d/.-]*)?(?= *(?:[.!?;]|$))'),
     # Nothing held is about you, not about your request: "no record of the consumer request you sent", "no information
     # about your request yet" and "did not identify any records yet" leave the request open.
     # The search is theirs: "your email did not identify any personal data we could match" is a refusal.
@@ -81,7 +89,7 @@ NOT_YET = r'\b(?:once|when|after|until|as soon as|if)\b[^,.!?;]*'
 # and nor is "if you require further details ... please visit our privacy policy": that offers details and points to a page.
 # "If you have any additional information to add, feel free to reply" invites more; it does not demand it.
 # "If additional information is needed, we will contact you" says it in the passive (issue 97).
-IF_WE_NEED = r'\bif (?:[^,.!?;]{0,60}?\bor )?(?:we|they|our team) (?:need|require)s?\b[^,.!?;]*|\bif (?:any )?(?:additional|more|further|other) (?:information|details|identifiers) (?:is|are) (?:needed|required|necessary)\b[^,.!?;]*|\bif you have (?:any )?(?:additional|more|further|other) (?:information|details|context)\b[^.!?;]{0,300}?\b(?:feel free|you (?:may|can)|(?:are|be) welcome)\b[^.!?;]*|\b(?:if you (?:need|require|want)|for) (?:any )?(?:additional|more|further) (?:information|details)\b[^.!?;]{0,300}?\b(?:see|visit|refer|consult|click|go to|please (?:review|view|read))\b'
+IF_WE_NEED = r'\bif (?:[^,.!?;]{0,60}?\bor )?(?:we|they|our team) (?:reasonably )?(?:need|require)s?\b[^,.!?;]*|\bif (?:any )?(?:additional|more|further|other) (?:information|details|identifiers) (?:is|are) (?:needed|required|necessary)\b[^,.!?;]*|\bif you have (?:any )?(?:additional|more|further|other) (?:information|details|context)\b[^.!?;]{0,300}?\b(?:feel free|you (?:may|can)|(?:are|be) welcome)\b[^.!?;]*|\b(?:if you (?:need|require|want)|for) (?:any )?(?:additional|more|further) (?:information|details)\b[^.!?;]{0,300}?\b(?:see|visit|refer|consult|click|go to|please (?:review|view|read))\b'
 # ("Please review our policy" points to a page; "please provide your address so we can review your request" does not.)
 # ... and the same pointer the other way round: "please see our privacy policy for more information". Only where it ends
 # the sentence: "please see the attached form for further details and reply with your date of birth" still asks.
@@ -95,7 +103,7 @@ STILL_OPEN_WORDS = r'\b(?:yet|pending|in progress|under review|being (?:processe
 STILL_OPEN = r'[^.!?;]*' + STILL_OPEN_WORDS + r'[^.!?;]*'
 # "Your request has been processed and your record will be removed within 30 days" is a promise, not a deletion:
 # nothing is gone yet, so the request stays open and is chased like any other.
-PROMISED = r'\b(?:processed|completed?)\b(?:(?!delet|remov|eras|suppress)[^!?]){0,120}?\b(?:if (?:present|found|it exists)|will be (?:deleted|removed|erased|suppressed)|(?:will|[\'’]ll|shall) (?:delete|remove|erase|suppress)|within \d+ (?:business |calendar |working )?days)\b'
+PROMISED = r'\b(?:processed|completed?|actioned)\b(?:(?!delet|remov|eras|suppress)[^!?]){0,120}?\b(?:if (?:present|found|it exists)|will be (?:deleted|removed|erased|suppressed)|(?:will|[\'’]ll|shall) (?:delete|remove|erase|suppress)|within \d+ (?:business |calendar |working )?days)\b'
 # Issue 111: a deletion they cannot vouch for, that only may have happened, or that depends on whether they held anything
 # says nothing happened. "We cannot confirm that your data has been deleted", "it may have been removed" and "if we hold
 # any records, they have been deleted" are set aside to the end of their sentence; "we can confirm it has been deleted" stays.
@@ -133,6 +141,11 @@ NEXT_TIME = r'\b(?:for|in|with) (?:any |all )?(?:future|further|other|new|subseq
 WILL_TELL = r'\b(?:will|[\'’]ll|shall) (?:send|e-?mail|notify|write|confirm|let you know|receive)\b[^.!?;]*'
 # An out-of-office note says "unable to respond" or "cannot process email" about the sender's week, not about the request.
 AUTOMATIC = r'(?:(?:re|fwd?|aw|tr) ?: ?)*(?:auto(?:matic)?[- ]?(?:reply|response)|out of (?:the )?office) ?:'
+# Separate thanks and optional offers from a new request for a postal identifier.
+IF_WE_NEED += (r'|\bthank(?:s| you) for (?:[\w-]+ ){0,4}?(?:additional|more|further) (?:information|details)\b'
+               r'|\bif you (?:would like us to investigate (?:this matter )?further|believe (?:that )?we hold other information),? please (?:could|can) you provide (?:some )?(?:additional|further) information\b'
+               r'|\bif you have not already done so, please provide [^.!?;]{1,90} as this may help us\b')
+NEXT_TIME += r'|\bif you have (?:more than one|another|additional) e-?mail address\b[^.!?;]{0,200}?\b(?:web ?form|online form)\b'
 SET_ASIDE = {'done': NOT_SAID + '|' + NOT_YET + '|' + NOTHING_FOUND + '|' + PROMISED + '|' + WILL_TELL, 'wants_details': IF_WE_NEED, 'refused': NOT_YET + '|' + STILL_OPEN,
              'no_record': NO_RECORD_OF_US, 'use_form': NEXT_TIME}
 # What rules a reading out wherever it is said in the reply. Both close a request, and a wrong close costs far more than a
