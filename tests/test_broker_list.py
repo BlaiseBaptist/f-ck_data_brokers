@@ -126,6 +126,20 @@ class BrokerListTests(FdbCase):
         person.set_profile(self.state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', '', 'Austria', 'eu')
         self.assertEqual(local & {r['broker'] for r in tracker.prepare(self.state, 9999)}, local, 'someone in the European Union is')
 
+    def test_allpeople_uses_its_removal_tool_only_for_us_work_contacts(self):
+        registry.MORE_LIST = self.more
+        key = 'more-allpeople'
+        entry = registry.read_more()[key]
+        bundled = json.loads(registry.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers']
+        self.assertEqual(bundled[key], entry)
+        self.assertEqual(set(entry['only']), set(laws.US_PLACES))
+        self.assertEqual(entry['rights_url'], 'https://allpeople.com/removal')
+        self.assertEqual(entry['email'], '')
+        self.person('california')
+        roster.take(self.state, {key: entry})
+        self.assertFalse(tracker.prepare_forms(self.state))
+        self.assertEqual([r['broker'] for r in tracker.prepare_forms(self.state, match='AllPeople')], [key])
+
     def test_a_seller_of_work_contacts_is_written_to_only_once_the_person_turns_it_on(self):  # issue 94
         registry.MORE_LIST = Path(self.folder.name, 'more.json')
         registry.MORE_LIST.write_text(json.dumps({'brokers': [

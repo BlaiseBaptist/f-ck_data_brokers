@@ -5000,6 +5000,36 @@
    "source": "reported, with evidence",
    "website": "https://aimon.it"
   },
+  "more-allpeople": {
+   "business": true,
+   "email": "",
+   "name": "AllPeople",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "https://allpeople.com/removal",
+   "source": "reported, with evidence",
+   "website": "https://allpeople.com"
+  },
   "more-alumni-us": {
    "email": "",
    "name": "Alumni US",

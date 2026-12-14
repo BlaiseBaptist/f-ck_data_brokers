@@ -2549,6 +2549,36 @@
     "eu"
    ],
    "checked": "2026-12-09"
+  },
+  {
+   "name": "AllPeople",
+   "website": "https://allpeople.com",
+   "rights_url": "https://allpeople.com/removal",
+   "evidence": "https://allpeople.com/",
+   "only": [
+    "california",
+    "new_jersey",
+    "virginia",
+    "minnesota",
+    "nebraska",
+    "new_hampshire",
+    "oregon",
+    "delaware",
+    "montana",
+    "iowa",
+    "texas",
+    "utah",
+    "indiana",
+    "kentucky",
+    "maryland",
+    "rhode_island",
+    "colorado",
+    "connecticut",
+    "tennessee",
+    "us_other"
+   ],
+   "business": true,
+   "checked": "2026-12-14"
   }
  ],
  "looked_at": {
@@ -3038,7 +3068,6 @@
   "Affluense.ai": "Read 2026-12-05. Wealth-prospect SaaS for enterprise customers in India and Singapore; no single sentence on its pages says it sells or shows data about named people.",
   "AllAreaCodes (allareacodes.com)": "Tried 2026-12-05. Home page and privacy page returned status 403.",
   "AllHighSchools.com": "Tried 2026-12-05. Status 403 on home page.",
-  "AllPeople (allpeople.com)": "Tried 2026-12-05. Status 403 on home page.",
   "AllPeople.biz": "Tried 2026-12-05. Directory of business contacts for India; the privacy and removal pages returned 403.",
   "Amedisys, Inc. (amedisys.com)": "Read 2026-12-05. Home health and hospice care provider, not a data broker.",
   "Anymail Finder (anymailfinder.com)": "Read 2026-12-05. A business email finder with an Opt Out link in its footer; the page behind it and a privacy address were not reached, so no removal route was read.",
@@ -3288,7 +3317,18 @@
   "1188.lv (SIA Helio Media)": "Read 2026-12-09. A directory and news site; its privacy policy describes no sale or rental of data.",
   "118.lt": "Checked 2026-12-09. Its site refused the connection, so nothing could be confirmed.",
   "Leadsson": "Read 2026-12-09. It only passes requests on; its own pages say the lists are made and delivered by SUPEReROI AB, which holds a publishing certificate (utgivningsbevis) for its database.",
-  "InsightOne Nordic AB": "Read 2026-12-14. Its privacy policy dated 2026-02-04 directs rights requests to the data protection officer by post with identification. It gives the email address for questions. No email or web form for exercising rights was confirmed."
+  "InsightOne Nordic AB": "Read 2026-12-14. Its privacy policy dated 2026-02-04 directs rights requests to the data protection officer by post with identification. It gives the email address for questions. No email or web form for exercising rights was confirmed.",
+  "CourtRecords.us state sites": "Checked 2026-12-14. The 49 state domains in issue 93 use CourtRecords.us. https://courtrecords.us/privacy/ covers the state sites and names InfoPay and Intermedia Ventures. Both already have California entries. The state privacy pages direct sale and sharing choices to the same site.",
+  "State arrest guides (issue 93)": "Checked 2026-12-14. The submission groups 50 different domains under Arrests.org. Samples including www.alabamaarrests.org and www.ohioarrests.org describe guides to county and state records. No evidence that the same company operates all 50 or that an address at arrests.org takes removal requests for them.",
+  "PeopleWhiz spelling variants": "Checked 2026-12-14. Thirteen sites in issue 93 point to the same PeopleWhiz opt-out page. Peoplewhiz, Inc. is on the California registry. No separate removal route confirmed. The other two sites in the group, azerch.com and mashpanel.com, have their own notes.",
+  "AnswerLady (answerlady.com)": "Checked 2026-12-14. The supplied address is the Peoplefinders contact already on the California registry. The AnswerLady page provided no separate privacy route.",
+  "BackgroundChecks.org": "Read 2026-12-14. A directory of public record searches. The submitted opt-out goes to BeenVerified, already listed, and no separate removal route for this site was confirmed.",
+  "EasyBackgroundChecks.com and Snoopstation.com": "Read 2026-12-14. Both name Intelius and link to its privacy center for requests. Intelius is already listed.",
+  "FreePeopleSearch.io": "Tried 2026-12-14. The site would not load. The submitted address is on freepeoplesearch.com, a different domain with its own registry entry. No verified link between the two.",
+  "Neustar (neustar.com)": "Read 2026-12-14. https://www.transunion.com/privacy/neustar directs requests to TransUnion's privacy choices. The registries already cover Neustar Information Services and Neustar IP Intelligence.",
+  "PeopleConnect (peopleconnect.us)": "Checked 2026-12-14. Its suppression center serves brands including Intelius, TruthFinder and Instant Checkmate. Those companies already have registry entries. No additional request to the parent.",
+  "PublicRecordsSearcher.com": "Read 2026-12-14. https://publicrecordssearcher.com/privacy.php covers customer information. No confirmation that the proposed address on another domain, searchpublicrecords.com, accepts removal requests for this site.",
+  "premium.telephonedirectories.us": "Checked 2026-12-14. The proposed request goes to the parent domain TelephoneDirectories.us, already reviewed. No independent operator or new request route was established."
  },
  "dead": {
   "americantresurytaxsolutions@gmail.com": "Checked 2026-11-29. Gmail answers 550 5.1.1: the account does not exist. Texas lists it for American Treasury Tax Solutions; see \"found\".",
