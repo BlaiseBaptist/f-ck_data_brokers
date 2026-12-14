@@ -140,6 +140,19 @@ class BrokerListTests(FdbCase):
         self.assertFalse(tracker.prepare_forms(self.state))
         self.assertEqual([r['broker'] for r in tracker.prepare_forms(self.state, match='AllPeople')], [key])
 
+    def test_new_zealand_and_singapore_routes_stay_in_their_own_markets(self):
+        registry.MORE_LIST = self.more
+        found = registry.read_more()
+        self.person('new_zealand')
+        roster.take(self.state, {key: found[key] for key in ('more-data-iq', 'more-recordowl')})
+        self.assertEqual([r['broker'] for r in tracker.prepare(self.state, match='Data-IQ')], ['more-data-iq'])
+        self.assertFalse(tracker.prepare_forms(self.state, match='RecordOwl'))
+        self.state['profile']['place'] = 'singapore'
+        self.assertFalse(tracker.prepare_forms(self.state), 'work contacts are off by default')
+        self.assertEqual([r['broker'] for r in tracker.prepare_forms(self.state, match='RecordOwl')], ['more-recordowl'])
+        self.assertEqual(found['more-recordowl']['email'], '')
+        self.assertEqual(found['more-recordowl']['rights_url'], 'https://recordowl.com/contact?topic=data')
+
     def test_a_seller_of_work_contacts_is_written_to_only_once_the_person_turns_it_on(self):  # issue 94
         registry.MORE_LIST = Path(self.folder.name, 'more.json')
         registry.MORE_LIST.write_text(json.dumps({'brokers': [

@@ -5625,6 +5625,16 @@
    "source": "reported, with evidence",
    "website": "https://datahq.co.uk"
   },
+  "more-data-iq": {
+   "email": "privacy@data-iq.co.nz",
+   "name": "Data-IQ",
+   "only": [
+    "new_zealand"
+   ],
+   "rights_url": "https://data-iq.co.nz/privacy-policy/",
+   "source": "reported, with evidence",
+   "website": "https://data-iq.co.nz"
+  },
   "more-data-locator-group-consumer-lifestyles-surveys-uk": {
    "email": "compliance@dlg.co.uk",
    "name": "Data Locator Group Ltd (Consumer Lifestyles, Surveys.co.uk)",
@@ -7002,6 +7012,17 @@
    "rights_url": "https://recentlybooked.com/mugshot-removal-policy",
    "source": "reported, with evidence",
    "website": "https://recentlybooked.com"
+  },
+  "more-recordowl": {
+   "business": true,
+   "email": "",
+   "name": "RecordOwl",
+   "only": [
+    "singapore"
+   ],
+   "rights_url": "https://recordowl.com/contact?topic=data",
+   "source": "reported, with evidence",
+   "website": "https://recordowl.com"
   },
   "more-reveal-phone-owner": {
    "email": "",

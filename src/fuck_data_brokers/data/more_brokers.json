@@ -2579,6 +2579,28 @@
    ],
    "business": true,
    "checked": "2026-12-14"
+  },
+  {
+   "name": "Data-IQ",
+   "email": "privacy@data-iq.co.nz",
+   "website": "https://data-iq.co.nz",
+   "rights_url": "https://data-iq.co.nz/privacy-policy/",
+   "evidence": "https://data-iq.co.nz/privacy-policy/",
+   "only": [
+    "new_zealand"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "name": "RecordOwl",
+   "website": "https://recordowl.com",
+   "rights_url": "https://recordowl.com/contact?topic=data",
+   "evidence": "https://recordowl.com/privacy",
+   "only": [
+    "singapore"
+   ],
+   "business": true,
+   "checked": "2026-12-14"
   }
  ],
  "looked_at": {
@@ -2721,15 +2743,13 @@
   "Vodafone Ukraine (Big Data Scoring)": "Read 2026-11-29. A mobile operator's scoring product built on its own subscribers' data. The tool has no place for Ukraine yet.",
   "Intimate Merger (IM-DMP)": "Read 2026-11-29. An advertising audience platform keyed to browsers; its opt-out page offers browser tracking refusal, which a letter cannot do.",
   "Tokyo Shoko Research (TSR)": "Read 2026-11-29. It sells data on company executives and stops third-party provision on request, but its request address is shown only as an image and the request must come with an identity document. The tool never hands over ID.",
-  "SK Planet (Planet AD DMP)": "Read 2026-11-29. An advertising data platform. The tool has no place for South Korea yet.",
-  "Data-IQ": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "SK Planet (Planet AD DMP)": "Advertising audience segments. No verified route for looking up a person's record by name or email.",
   "Data Insight": "Read 2026-11-29. It works on its clients' own customer data; nothing read shows it selling data about people.",
-  "Dun & Bradstreet Singapore": "Read 2026-11-29. A business database with professional contacts. The tool has no place for Singapore yet.",
-  "RecordOwl": "Read 2026-11-29. Company profiles naming corporate roles from Singapore records. The tool has no place for Singapore yet.",
+  "Dun & Bradstreet Singapore": "Read 2026-12-14. The B2B database includes professional contacts. https://dnb.com.sg/privacy/ gives officers for queries, access and correction. No verified removal address or form for the marketing database.",
   "SGPBusiness / HKGBusiness": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
-  "Taiwan Economic Journal (TEJ)": "Read 2026-11-29. A financial database of directors' holdings; its pages failed the secure connection check. The tool has no place for Taiwan yet.",
+  "Taiwan Economic Journal (TEJ)": "Read 2026-12-14. The director holdings product tracks individuals, but the privacy notice covers visitors to the website. No removal route confirmed for the financial data product.",
   "HKT (1081 directory)": "Read 2026-11-29. A phone company's own directory: a listing is changed or hidden by asking the phone company as its customer.",
-  "Chunghwa Yellow Pages": "Read 2026-11-29. A telephone and business directory. The tool has no place for Taiwan yet.",
+  "Chunghwa Yellow Pages": "A telephone and business directory. No separate privacy route confirmed for a list of individuals.",
   "White Pages and Yellow (New Zealand)": "Read 2026-11-29. A phone company's own directory: a listing is changed or hidden by asking the phone company as its customer.",
   "CIC (Japan)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
   "Japan Credit Information Reference Centre (JICC)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",

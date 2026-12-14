@@ -45,6 +45,10 @@ PLACES = {
     'israel': ('Israel', 'il_privacy'),
     'india': ('India', 'dpdp'),
     'turkey': ('Türkiye', 'kvkk'),
+    'south_korea': ('South Korea', 'kr_pipa'),
+    'singapore': ('Singapore', 'sg_pdpa'),
+    'hong_kong': ('Hong Kong', 'hk_pdpo'),
+    'taiwan': ('Taiwan', 'tw_pdpa'),
     'other': ('Anywhere else', 'policy'),
 }
 US_PLACES = ('california', 'colorado', 'connecticut', 'delaware', 'indiana', 'iowa', 'kentucky', 'maryland', 'minnesota', 'montana', 'nebraska', 'new_hampshire', 'new_jersey', 'oregon', 'rhode_island', 'tennessee', 'texas', 'utah', 'virginia', 'us_other')  # every US choice: an entry for "another US state" names them all, and the US tips show for each
@@ -77,9 +81,15 @@ US_PLACES = ('california', 'colorado', 'connecticut', 'delaware', 'indiana', 'io
 # Chile: two business days (Law 19.628 Article 16); the letter says so, and the tool waits 30. Israel: 30 days for the written notice (section 17F(e)).
 # Argentina and Uruguay: five business days; Peru: ten; Colombia: fifteen; Ecuador: fifteen days. The letters say so; the tool waits 30.
 # India: the DPDP Act, 2023, and the DPDP Rules, 2025, fix no time to erase; rule 14(3) puts an outer limit of ninety days on answering a grievance.
+# Taiwan: Article 13 gives 30 days for a decision on an Article 11 request, extendable by 30 with written reasons.
+# South Korea, Singapore and Hong Kong: 30 days is a reminder interval only.
 # Türkiye: thirty days at the latest (KVKK Article 13(2)). A complaint to the Board must follow within thirty days of the answer and in any case within sixty days of the request (Article 14(1)).
 DEADLINE_DAYS = {'ccpa': 45, 'njdpa': 45, 'vcdpa': 45, 'mncdpa': 45, 'ndpa': 45, 'nh_507h': 45, 'ocpa': 45, 'dpdpa': 45, 'mcdpa': 45, 'icdpa': 90, 'tx_541': 45, 'ucpa': 45, 'in_cdp': 45, 'ky_cdpa': 45, 'modpa': 45, 'ri_dtppa': 45, 'cpa': 45, 'ctdpa': 45, 'tipa': 45, 'us_other': 45, 'pipeda': 30, 'quebec': 30, 'gdpr': 30, 'uk_gdpr': 30, 'lgpd': 30, 'au_privacy': 30, 'nz_privacy': 35, 'fadp': 30, 'lfpdppp': 30, 'popia': 30, 'appi': 30,
-                 'ley_19628': 30, 'ley_25326': 30, 'ley_1581': 30, 'lopdp_ec': 30, 'ley_29733': 30, 'ley_18331': 30, 'il_privacy': 30, 'dpdp': 30, 'kvkk': 30, 'policy': 30}
+                 'ley_19628': 30, 'ley_25326': 30, 'ley_1581': 30, 'lopdp_ec': 30, 'ley_29733': 30, 'ley_18331': 30, 'il_privacy': 30, 'dpdp': 30, 'kvkk': 30,
+                 'kr_pipa': 30,
+                 'sg_pdpa': 30,
+                 'hk_pdpo': 30,
+                 'tw_pdpa': 30, 'policy': 30}
 
 LAW_NAME = {
     'ccpa': 'California Consumer Privacy Act deletion and opt-out request',
@@ -122,6 +132,10 @@ LAW_NAME = {
     'il_privacy': 'Israel Protection of Privacy Law section 17F deletion demand',
     'dpdp': 'Personal data deletion request (India)',
     'kvkk': 'KVKK 11. madde kapsamında silme başvurusu (Türkiye Law No. 6698, Article 11 erasure request)',
+    'kr_pipa': 'South Korea PIPA Article 37 request to stop processing',
+    'sg_pdpa': 'Singapore PDPA withdrawal of consent and deletion request',
+    'hk_pdpo': 'Hong Kong direct marketing opt-out under sections 35G and 35L',
+    'tw_pdpa': 'Taiwan PDPA objection to marketing and deletion request',
     'policy': 'Deletion request under your privacy policy',
 }
 
@@ -181,6 +195,10 @@ LAW_TEXT = {
             'In English: under Article 11(1)(e) of Türkiye\'s Law No. 6698 on the Protection of Personal Data (KVKK), I request that the personal data you process about me be erased or destroyed within the framework of Article 7, and under Article 11(1)(f) that this be notified to the third parties to whom my personal data was transferred. '
             'Under Article 11(1)(a), (b) and (ç) I also ask whether you process my personal data and to which third parties, in Türkiye or abroad, you transferred it. '
             'Article 13(2) requires you to conclude this request as soon as possible and within thirty days at the latest, free of charge, and Article 13(3) requires you to accept it or refuse it with your reasons, and to tell me in writing or electronically.',
+    'kr_pipa': "Where South Korea's Personal Information Protection Act applies, I request suspension of processing of my personal information under Article 37(1) and withdraw any consent to that processing. Please suspend processing without delay under Article 37(2) and take the steps required after withdrawal, including destruction where required under Article 37(3). If you rely on an exception, please explain the reason under Article 37(4).",
+    'sg_pdpa': "Where Singapore's Personal Data Protection Act 2012 applies, I give reasonable notice under section 16 that I withdraw any consent, including deemed consent, to collect, use or disclose my personal data. Please tell me the likely consequences and have your agents and data intermediaries stop too, except where the law permits or requires processing without consent. Under section 25, please stop retaining or de-identify data once its purpose is no longer served and retention is no longer necessary for legal or business purposes. For business contact information excluded by section 4(5), please remove my listing voluntarily.",
+    'hk_pdpo': "Where Hong Kong's Personal Data (Privacy) Ordinance (Cap. 486) applies, I require you under section 35G to stop using my personal data for direct marketing, regardless of any earlier consent. Under section 35L I require you to stop providing my data to others for direct marketing and notify anyone to whom you provided it for that purpose to stop using it for direct marketing. Please do this without charge. I also ask you to delete my listing under your privacy policy.",
+    'tw_pdpa': "Where Taiwan's Personal Data Protection Act applies, I object to the use of my personal data for marketing. Under Article 20, please stop using it for that purpose. Under Articles 3 and 11, please erase my data or stop processing or using it if the purpose has ended or the retention period has expired, subject to the statutory exceptions. If your processing is unlawful, please erase the data or stop the unlawful processing. Under Article 13, please decide the Article 11 request within 30 days. If necessary you may extend that period by up to 30 days with written reasons.",
     'policy': 'Under your privacy policy and any privacy law that applies where I live, I request that you delete the personal information you hold about me, stop publishing it, and confirm the action taken or the reason it is declined.',
 }
 
@@ -229,6 +247,10 @@ REGULATOR = {
              "The company's published time to answer a grievance cannot exceed ninety days (rule 14(3) of the DPDP Rules, 2025). "
              "If the grievance remains unresolved, you can then complain to the Data Protection Board of India under section 27(1)(b). See https://dpbi.gov.in ."),
     'kvkk': ('the Personal Data Protection Board (Kişisel Verileri Koruma Kurulu)', 'Article 14 of the KVKK lets you complain to the Board once the company has refused your request, answered it inadequately or not answered within thirty days; you cannot complain without asking the company first (Article 14(2)), and your letter is that request. Complain within thirty days of learning the company\'s answer, and in any case within sixty days of the day your request reached it (Article 14(1)): do not wait out the reminders. File online in the Authority\'s complaint module, https://sikayet.kvkk.gov.tr : it signs you in through e-Devlet with your T.C. identity number and e-Devlet password, and takes a complaint only once your profile is complete, with your identity details from MERNIS and your NVI address number. Enter the date of your request and upload it, and any reply with its date, as PDF or image files; the module refuses a complaint before the company\'s thirty days have passed (the Authority\'s guide: https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/1624cbad-5ea1-4d73-8519-4a4835eebdb3.pdf ). Without e-Devlet, write by post to Kişisel Verileri Koruma Kurumu, Nasuh Akar Mahallesi 1407. Sok. No:4, 06520 Çankaya/Ankara, and enclose your request and any reply. A complaint without your name, signature and home or work address is not examined (Article 15(2) and section 6 of Law No. 3071). The Board has sixty days to answer, and silence counts as a refusal (Article 15(4)): https://www.kvkk.gov.tr/Icerik/2063/Sikayet-Hakki'),
+    'kr_pipa': ('the Korea Internet & Security Agency (KISA) Privacy Call Center', "Report a suspected infringement to the center designated by the Personal Information Protection Commission. Call 118 in Korea or use the reporting site linked at https://pipc.go.kr/eng/user/lgp/ntp/reportingInfringement.do . Keep your request and the company's response."),
+    'sg_pdpa': ('the Personal Data Protection Commission of Singapore (PDPC)', "First raise the concern with the organisation's data protection officer. If it remains unresolved, use Report a Data Protection Concern at https://eservice.pdpc.gov.sg/ and include your correspondence. Business contact information is generally excluded under section 4(5)."),
+    'hk_pdpo': ('the Privacy Commissioner for Personal Data, Hong Kong (PCPD)', 'Submit a signed complaint identifying the data user and explaining what happened. Include your opt-out request and evidence of any further marketing. The form and instructions are at https://www.pcpd.org.hk/english/publications/files/complaint_eng.pdf .'),
+    'tw_pdpa': ("the authority responsible for the broker's industry in Taiwan", "Identify the business and the processing you object to. Keep the objection, any extension notice, the reply and evidence of continued marketing. Check which authority handles the sector before filing. Taiwan's privacy office publishes the current law and the commencement notes for changes in supervision at https://law.pdpc.gov.tw/EngLawContent.aspx?id=5&lan=E ."),
     'policy': ('', 'This tool has no complaint route configured for this location.'),
 }
 

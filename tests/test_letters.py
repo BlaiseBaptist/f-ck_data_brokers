@@ -243,6 +243,28 @@ class LetterTests(FdbCase):
         for words in ('13 May 2027', 'section 13(3)', 'rule 14(3)', 'ninety days', 'Data Protection Board of India', 'dpbi.gov.in'):
             self.assertIn(words, advice)
 
+    def test_asia_pacific_requests_use_the_local_rights_and_complaint_routes(self):
+        cases = [
+            ('south_korea', ('Article 37(1)', 'withdraw', 'without delay', 'exception'), 'KISA', 'pipc.go.kr'),
+            ('singapore', ('section 16', 'deemed consent', 'section 25', 'section 4(5)', 'voluntarily'), 'PDPC', 'pdpc.gov.sg'),
+            ('hong_kong', ('section 35G', 'section 35L', 'notify', 'without charge', 'privacy policy'), 'PCPD', 'pcpd.org.hk'),
+            ('taiwan', ('Article 20', 'Articles 3 and 11', 'Article 13', 'up to 30 days', 'written reasons'), 'Taiwan', 'pdpc.gov.tw'),
+        ]
+        for place, phrases, contact, site in cases:
+            with self.subTest(place=place):
+                request = self.sent_request(place)
+                law = request['law']
+                form = templates.form_text(self.state['profile'], law, request['ref'])
+                for phrase in phrases:
+                    self.assertIn(phrase, request['body'])
+                    self.assertIn(phrase, form)
+                if place != 'taiwan':
+                    self.assertNotIn('30 days', form)
+                self.assertEqual(request['due_at'] - request['sent_at'], 30 * laws.clock.DAY)
+                authority, instructions = laws.REGULATOR[law]
+                self.assertIn(contact, authority)
+                self.assertIn(site, instructions)
+
     def test_new_jersey_quotes_the_data_privacy_act_and_its_forty_five_days(self):
         self.assertEqual(laws.PLACES['new_jersey'], ('New Jersey', 'njdpa'))
         self.assertEqual(list(laws.PLACES)[-1], 'other', 'the catch-all stays last')
