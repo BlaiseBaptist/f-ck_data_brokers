@@ -6018,6 +6018,16 @@
    "source": "reported, with evidence",
    "website": "https://www.geno-media-circle.de"
   },
+  "more-geomatic-a-s": {
+   "email": "legal@geomatic.dk",
+   "name": "Geomatic A/S",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.geomatic.dk/cookie-og-persondatapolitik",
+   "source": "reported, with evidence",
+   "website": "https://www.geomatic.dk"
+  },
   "more-gladiknow": {
    "email": "",
    "name": "GladIKnow",
@@ -6221,6 +6231,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.leadlists.com.au"
+  },
+  "more-leadit-online-nordic-ab": {
+   "email": "",
+   "name": "Leadit Online Nordic AB",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://leadit-online.se/kontakta-oss/",
+   "source": "reported, with evidence",
+   "website": "https://leadit-online.se"
   },
   "more-leadsblue-leadsblue-com": {
    "email": "contact@leadsblue.com",

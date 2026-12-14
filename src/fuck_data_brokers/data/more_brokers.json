@@ -2528,6 +2528,27 @@
    "rights_url": "https://www.zlookup.com/opt_out",
    "evidence": "https://www.zlookup.com/opt_out",
    "checked": "2026-12-14"
+  },
+  {
+   "name": "Leadit Online Nordic AB",
+   "website": "https://leadit-online.se",
+   "rights_url": "https://leadit-online.se/kontakta-oss/",
+   "evidence": "https://leadit-online.se/adressregister-privatpersoner/",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-09"
+  },
+  {
+   "name": "Geomatic A/S",
+   "email": "legal@geomatic.dk",
+   "website": "https://www.geomatic.dk",
+   "rights_url": "https://www.geomatic.dk/cookie-og-persondatapolitik",
+   "evidence": "https://www.geomatic.dk/cookie-og-persondatapolitik",
+   "only": [
+    "eu"
+   ],
+   "checked": "2026-12-09"
   }
  ],
  "looked_at": {
@@ -3254,7 +3275,20 @@
   "Ströer SE & Co. KGaA (OS Data Solutions GmbH)": "Read 2026-12-11. Ströer's data marketing unit, OS Data Solutions, sells advertising segments tied to pseudonymous identifiers (browser IDs, mobile advertising IDs, connected-TV IDs); its notice says it cannot link the segment data to a person and that no names, addresses or email addresses are stored in its cookies or passed on, so no letter naming a person can match what it holds.",
   "useArtemis": "Read 2026-12-11. A sales tool (lead finder, email finder, LinkedIn outreach). Its privacy policy says prospect data is collected through its tools under its clients' instructions, that the client is the controller and useArtemis only the processor, and that it does not sell data; it names no company and gives only hello@useartemis.co.",
   "Cylex": "Tried 2026-12-11. A business directory; cylex.de and cylex-international.com returned status 403 on the home, privacy and imprint pages, so no removal route could be read.",
-  "Quotable Value Limited (QV)": "Read 2026-12-12. A state-owned valuer whose personal information comes from the District Valuation Roll; its privacy policy says it will not re-sort or combine personal information from a public register for the purpose of selling it, and markets to consumers only with express consent."
+  "Quotable Value Limited (QV)": "Read 2026-12-12. A state-owned valuer whose personal information comes from the District Valuation Roll; its privacy policy says it will not re-sort or combine personal information from a public register for the purpose of selling it, and markets to consumers only with express consent.",
+  "Registerdata (registerdata.eu)": "Read 2026-12-09. It takes orders at an Adressleverantören address; Adressleverantören is already listed.",
+  "e-postadresser.se": "Read 2026-12-09. Its pages give Adressleverantören's addresses; Adressleverantören is already listed.",
+  "Dun & Bradstreet Sweden AB": "Read 2026-12-09. Its consumer register MIA is already listed as Marknadsinformation Analys MIA AB; the rest is credit reporting, which this tool does not cover.",
+  "Data Ireland (dataireland.ie)": "Checked 2026-12-09. Its site could not be reached, so nothing could be confirmed.",
+  "Experian Ireland": "Read 2026-12-09. Its home page gave nothing to read without a browser, so nothing could be confirmed.",
+  "Informa D&B Portugal (eInforma.pt)": "Read 2026-12-09. Its notice to data subjects says it processes personal data only within business relationships with its company clients; people appear in it only in a business capacity.",
+  "Česká pošta": "Read 2026-12-09. Its privacy notice describes direct marketing to its own customers only; nothing read shows it sells or rents data.",
+  "XO.gr": "Checked 2026-12-09. Its pages turned the reader away, so nothing could be confirmed.",
+  "FindIt (findit.mt)": "Read 2026-12-09. A business directory; nothing read shows data about private people.",
+  "1188.lv (SIA Helio Media)": "Read 2026-12-09. A directory and news site; its privacy policy describes no sale or rental of data.",
+  "118.lt": "Checked 2026-12-09. Its site refused the connection, so nothing could be confirmed.",
+  "Leadsson": "Read 2026-12-09. It only passes requests on; its own pages say the lists are made and delivered by SUPEReROI AB, which holds a publishing certificate (utgivningsbevis) for its database.",
+  "InsightOne Nordic AB": "Read 2026-12-14. Its privacy policy dated 2026-02-04 directs rights requests to the data protection officer by post with identification. It gives the email address for questions. No email or web form for exercising rights was confirmed."
  },
  "dead": {
   "americantresurytaxsolutions@gmail.com": "Checked 2026-11-29. Gmail answers 550 5.1.1: the account does not exist. Texas lists it for American Treasury Tax Solutions; see \"found\".",
