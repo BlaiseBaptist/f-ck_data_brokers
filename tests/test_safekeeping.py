@@ -102,10 +102,30 @@ class SafekeepingTests(FdbCase):
         self.assertEqual(stat.S_IMODE(folder.stat().st_mode), 0o770)
 
     def test_a_draft_name_is_one_portable_filename(self):
-        for name in ('../letter.eml', r'..\letter.eml', r'C:letter.eml', '/letter.eml', 'draft.eml:other'):
+        for name in ('../letter.eml', r'..\letter.eml', r'C:letter.eml', '/letter.eml', 'draft.eml:other', 'a' * 200 + '.eml'):
             with self.subTest(name=name), self.assertRaises(errors.Oops):
                 storage.outbox(name)
-        self.assertEqual(storage.outbox('req-12345678-answer-need_id.eml').parent, Path(self.folder.name, 'outbox'))
+        self.assertEqual(storage.outbox('req-12345678-answer-need_id.eml').parent, Path(self.folder.name, 'outbox').resolve())
+
+    def test_the_profile_cannot_move_outside_the_chosen_folder(self):
+        home = Path(self.folder.name)
+        with mock.patch.dict(os.environ, {'FDB_HOME': str(home / 'profile' / '..' / 'other')}):
+            with self.assertRaisesRegex(errors.Oops, 'FDB_HOME'):
+                storage.home()
+        self.assertFalse((home / 'other').exists())
+
+    def test_a_profile_link_is_refused_before_any_records_are_created(self):
+        home = Path(self.folder.name)
+        other = home / 'different profile'
+        other.mkdir()
+        link = home / 'profile'
+        try:
+            link.symlink_to(other, target_is_directory=True)
+        except OSError as problem:
+            self.skipTest(str(problem))
+        with mock.patch.dict(os.environ, {'FDB_HOME': str(link)}), self.assertRaises(errors.Oops):
+            storage.save(self.state)
+        self.assertEqual(list(other.iterdir()), [])
 
     def test_a_failed_replace_leaves_the_previous_record_and_no_temporary_file(self):
         storage.save(self.state)

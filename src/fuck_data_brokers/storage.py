@@ -18,6 +18,19 @@ from . import errors, pages
 DATA = Path(__file__).resolve().parent / 'data'
 
 
+def configured_path(value, setting):
+    """A setting names one entry in a chosen folder. Resolve parent links such as /var on macOS,
+    but never let the last entry redirect the tool to another program or another person's records."""
+    requested = Path(value)
+    if not requested.is_absolute() or not requested.name or '..' in requested.parts:
+        raise errors.Oops('Give ' + setting + ' a full path without parent steps (..).')
+    parent = os.path.realpath(requested.parent)
+    resolved = os.path.realpath(requested)
+    if not resolved.startswith(os.path.join(parent, '')) or Path(resolved) != Path(parent) / requested.name:
+        raise errors.Oops('Set ' + setting + ' to the actual path instead of a link.')
+    return Path(resolved)
+
+
 def private_folder(path, keep_mode=False):
     """Never follow a link or Windows junction to a different profile, even to change permissions."""
     try:
@@ -36,7 +49,9 @@ def private_folder(path, keep_mode=False):
 
 def home():
     chosen = os.environ.get('FDB_HOME')
-    return private_folder(Path(chosen) if chosen else Path.home() / '.fuck_data_brokers', keep_mode=bool(chosen))
+    if chosen:
+        return private_folder(configured_path(chosen, 'FDB_HOME'), keep_mode=True)
+    return private_folder(Path.home() / '.fuck_data_brokers')
 
 
 def record_file(name):
@@ -162,6 +177,6 @@ def one_at_a_time(wait=None):
 
 
 def outbox(name):
-    if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]*\.(?:eml|html)', name):
+    if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}\.(?:eml|html)', name):
         raise errors.Oops('A draft or page must have a single filename inside the outbox.')
     return private_folder(home() / 'outbox') / name

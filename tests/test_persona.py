@@ -363,7 +363,11 @@ while True:
         program = folder / 'Browser With Spaces.exe'
         program.touch(mode=0o700)
         with mock.patch.dict(os.environ, {'FDB_BROWSER': str(program)}):
-            self.assertEqual(browser.find(), (program.stem, str(program)))
+            self.assertEqual(browser.find(), (program.stem, str(program.resolve())))
+            (folder / 'nested').mkdir()
+            os.environ['FDB_BROWSER'] = str(folder / 'nested' / '..' / program.name)
+            with self.assertRaisesRegex(errors.Oops, 'FDB_BROWSER'):
+                browser.find()
             previous = os.getcwd()
             try:
                 os.chdir(folder)

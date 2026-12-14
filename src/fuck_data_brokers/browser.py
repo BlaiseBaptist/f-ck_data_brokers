@@ -42,7 +42,9 @@ def find():
     """The browser to drive, as (name, path). FDB_BROWSER names one outright; otherwise the first one found."""
     named = os.environ.get('FDB_BROWSER')
     if named:
-        path = Path(named)
+        if os.name == 'nt' and Path(named).drive.startswith('\\'):
+            raise errors.Oops('Choose a local browser program for FDB_BROWSER.')
+        path = storage.configured_path(named, 'FDB_BROWSER')
         if not executable(path):
             raise errors.Oops('Set FDB_BROWSER to the full path of an executable browser program on this computer.')
         return path.stem, str(path)
