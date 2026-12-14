@@ -5196,6 +5196,18 @@
    "source": "reported, with evidence",
    "website": "https://callapp.com"
   },
+  "more-callersmart": {
+   "email": "",
+   "name": "CallerSmart",
+   "only": [
+    "california",
+    "new_jersey",
+    "us_other"
+   ],
+   "rights_url": "https://www.callersmart.com/data",
+   "source": "reported, with evidence",
+   "website": "https://www.callersmart.com"
+  },
   "more-canada-pages": {
    "email": "info@canadapages.com",
    "name": "Canada Pages",
@@ -5758,6 +5770,18 @@
    "source": "reported, with evidence",
    "website": "https://www.geno-media-circle.de"
   },
+  "more-gladiknow": {
+   "email": "",
+   "name": "GladIKnow",
+   "only": [
+    "california",
+    "new_jersey",
+    "us_other"
+   ],
+   "rights_url": "https://gladiknow.com/opt-out",
+   "source": "reported, with evidence",
+   "website": "https://gladiknow.com"
+  },
   "more-global-group-tda-germany": {
    "email": "",
    "name": "Global Group TDA Germany GmbH",
@@ -5970,9 +5994,7 @@
    "email": "",
    "name": "Local Crime News (United Reporting)",
    "only": [
-    "california",
-    "new_jersey",
-    "us_other"
+    "california"
    ],
    "rights_url": "https://www.localcrimenews.com/welcome/faq",
    "source": "reported, with evidence",
@@ -6247,6 +6269,18 @@
    "rights_url": "https://www.peopletraceuk.com/RequestRecordRemoval.asp",
    "source": "reported, with evidence",
    "website": "https://www.peopletraceuk.com"
+  },
+  "more-phonelookup": {
+   "email": "",
+   "name": "PhoneLookup",
+   "only": [
+    "california",
+    "new_jersey",
+    "us_other"
+   ],
+   "rights_url": "https://www.phonelookup.com/opt",
+   "source": "reported, with evidence",
+   "website": "https://www.phonelookup.com"
   },
   "more-pmdsc": {
    "email": "compliance@pmdsc.co.uk",
@@ -6602,6 +6636,18 @@
    "source": "reported, with evidence",
    "website": "https://www.truecaller.com"
   },
+  "more-truthviewer": {
+   "email": "",
+   "name": "TruthViewer",
+   "only": [
+    "california",
+    "new_jersey",
+    "us_other"
+   ],
+   "rights_url": "https://www.truthviewer.com/api/helper/optOutLight/search",
+   "source": "reported, with evidence",
+   "website": "https://www.truthviewer.com"
+  },
   "more-twentyci-data": {
    "email": "dataprotection@twentyci.co.uk",
    "name": "TwentyCi Data Ltd",
@@ -6663,6 +6709,18 @@
    "source": "reported, with evidence",
    "website": "https://www.weendeal.com"
   },
+  "more-wyty": {
+   "email": "",
+   "name": "Wyty",
+   "only": [
+    "california",
+    "new_jersey",
+    "us_other"
+   ],
+   "rights_url": "https://www.wyty.com/remove/",
+   "source": "reported, with evidence",
+   "website": "https://www.wyty.com"
+  },
   "more-yasni": {
    "email": "datenschutz@yasni.de",
    "name": "yasni GmbH",
@@ -6689,6 +6747,13 @@
    "rights_url": "https://privacy.zeotap.com/optout/authentication",
    "source": "reported, with evidence",
    "website": "https://zeotap.com"
+  },
+  "more-zlookup": {
+   "email": "",
+   "name": "ZLOOKUP",
+   "rights_url": "https://www.zlookup.com/opt_out",
+   "source": "reported, with evidence",
+   "website": "https://www.zlookup.com"
   },
   "or-data-00009": {
    "email": "privacy@crunchbase.com",
