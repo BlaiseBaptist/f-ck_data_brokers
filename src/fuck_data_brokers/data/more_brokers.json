@@ -2630,6 +2630,39 @@
    ],
    "business": true,
    "checked": "2026-12-14"
+  },
+  {
+   "name": "Dateas",
+   "website": "https://www.dateas.com/es/servicios/buscar-personas",
+   "rights_url": "https://www.dateas.com/es/baja_datos",
+   "evidence": "https://www.dateas.com/es/servicios/buscar-personas",
+   "only": [
+    "argentina"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "name": "Riesgo Online",
+   "email": "info@riesgoonline.com",
+   "website": "https://riesgoonline.com",
+   "rights_url": "https://riesgoonline.com/legal/",
+   "evidence": "https://riesgoonline.com/soluciones/prospecting-marketing/",
+   "request_subject": "DERECHO DE RECTIFICACIÓN, ACTUALIZACIÓN O SUPRESIÓN",
+   "only": [
+    "argentina"
+   ],
+   "checked": "2026-12-14"
+  },
+  {
+   "name": "B2BHint",
+   "website": "https://b2bhint.com/es/data-sources/mexico--155",
+   "rights_url": "https://b2bhint.com/es/contact-us",
+   "evidence": "https://b2bhint.com/es",
+   "only": [
+    "mexico"
+   ],
+   "business": true,
+   "checked": "2026-12-14"
   }
  ],
  "looked_at": {
@@ -2713,8 +2746,7 @@
   "CIAL Dun & Bradstreet": "Read 2026-11-29. A commercial database of Latin American companies with a privacy request form (https://es.cialdnb.com/privacy-request); nothing read says what it holds about people.",
   "Sección Amarilla": "Read 2026-11-29. A business advertising directory; its privacy page is the advertising contract and prints no privacy address.",
   "Cosmos Online": "Read 2026-11-29. A directory of industrial suppliers; its ARCO route is for its own registered users.",
-  "EUREK": "Read 2026-11-29. A directory of supplier companies; it holds a person's details only when a listing is a sole trader's, and removal goes by the listing's address (hola@eurek.com.mx).",
-  "B2BHint": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "EUREK": "Read 2026-12-14. https://eurek.com.mx/aviso-privacidad-directorio/ describes business listings, with removal by listing. It says the data are neither sold nor transferred.",
   "ATIA Buró": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
   "Revisame": "Read 2026-11-29. Background or tenant screening ordered by an employer or landlord, a consumer report like credit reporting, which this tool does not cover.",
   "Buró de Crédito": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
@@ -2824,8 +2856,6 @@
   "CRIF Tajikistan": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
   "Credit Histories Bureau Somoniyon": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
   "DTM Deutsche Tele Medien GmbH": "Read 2026-11-30. A directory publisher (Das Telefonbuch, Gelbe Seiten, Das Örtliche); its pages describe publishing directory entries from the telecom providers, not renting or selling lists of private people.",
-  "Riesgo Online": "Read 2026-12-01. Its pages turned the reader away.",
-  "Dateas": "Read 2026-12-01. Its pages turned the reader away.",
   "Nosis": "Credit and commercial reports, which this tool does not cover.",
   "Fidelitas": "Credit and commercial reports, which this tool does not cover.",
   "Equifax Argentina (Veraz)": "Credit reporting, which this tool does not cover.",

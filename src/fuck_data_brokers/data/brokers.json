@@ -5186,6 +5186,17 @@
    "source": "reported, with evidence",
    "website": "https://www.b2b-datenbank.de"
   },
+  "more-b2bhint": {
+   "business": true,
+   "email": "",
+   "name": "B2BHint",
+   "only": [
+    "mexico"
+   ],
+   "rights_url": "https://b2bhint.com/es/contact-us",
+   "source": "reported, with evidence",
+   "website": "https://b2bhint.com/es/data-sources/mexico--155"
+  },
   "more-batchdata-entree": {
    "email": "",
    "name": "BatchData (Entree, LLC)",
@@ -5702,6 +5713,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://datagma.com"
+  },
+  "more-dateas": {
+   "email": "",
+   "name": "Dateas",
+   "only": [
+    "argentina"
+   ],
+   "rights_url": "https://www.dateas.com/es/baja_datos",
+   "source": "reported, with evidence",
+   "website": "https://www.dateas.com/es/servicios/buscar-personas"
   },
   "more-dbs-datamarketing": {
    "email": "complianceteam@dbsdata.co.uk",
@@ -7094,6 +7115,17 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.reworldmedia.com"
+  },
+  "more-riesgo-online": {
+   "email": "info@riesgoonline.com",
+   "name": "Riesgo Online",
+   "only": [
+    "argentina"
+   ],
+   "request_subject": "DERECHO DE RECTIFICACIÓN, ACTUALIZACIÓN O SUPRESIÓN",
+   "rights_url": "https://riesgoonline.com/legal/",
+   "source": "reported, with evidence",
+   "website": "https://riesgoonline.com"
   },
   "more-sagacity-solutions-my-data-choices": {
    "email": "dpo@sagacitysolutions.co.uk",

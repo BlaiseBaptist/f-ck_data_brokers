@@ -20,7 +20,7 @@ APP_ALL = 'This request covers everything: any account registered to the email a
 
 
 def first_letter(profile, broker, law, ref, everything=None):
-    subject = laws.LAW_NAME[law] + ' from ' + profile['name'] + ' [' + ref + ']'
+    subject = (broker.get('request_subject') or laws.LAW_NAME[law] + ' from ' + profile['name']) + ' [' + ref + ']'
     body = '\n\n'.join([
         'To the privacy contact at ' + broker['name'] + ',',
         'I am ' + profile['name'] + '. This is my own request about my own personal information.',

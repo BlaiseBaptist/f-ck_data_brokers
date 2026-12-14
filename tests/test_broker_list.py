@@ -110,7 +110,7 @@ class BrokerListTests(FdbCase):
         shipped = json.loads(registry.MORE_LIST.read_text(encoding='utf-8'))['brokers']
         self.assertTrue(shipped)
         for entry in shipped:
-            self.assertEqual(sorted(set(entry) - {'name', 'email', 'website', 'rights_url', 'evidence', 'checked', 'only', 'business'}), [], entry['name'])
+            self.assertEqual(sorted(set(entry) - {'name', 'email', 'website', 'rights_url', 'evidence', 'checked', 'only', 'business', 'request_subject'}), [], entry['name'])
             self.assertRegex(entry['evidence'], r'^https://', entry['name'] + ' says where it was read')
             self.assertTrue(set(entry.get('only', [])) <= set(laws.PLACES), entry['name'])
             if 'us_other' in entry.get('only', []):
@@ -176,6 +176,22 @@ class BrokerListTests(FdbCase):
         self.assertFalse(tracker.prepare_forms(self.state))
         roster.business(self.state, True)
         self.assertEqual([r['broker'] for r in tracker.prepare_forms(self.state)], [key])
+
+    def test_argentina_and_mexico_match_the_published_request_routes(self):
+        registry.MORE_LIST = self.more
+        found = registry.read_more()
+        self.person('argentina')
+        keys = ('more-dateas', 'more-riesgo-online', 'more-b2bhint')
+        roster.take(self.state, {key: found[key] for key in keys})
+        self.assertEqual([r['broker'] for r in tracker.prepare_forms(self.state)], ['more-dateas'])
+        request = tracker.prepare(self.state, match='Riesgo Online')[0]
+        self.assertEqual(request['subject'], 'DERECHO DE RECTIFICACIÓN, ACTUALIZACIÓN O SUPRESIÓN [' + request['ref'] + ']')
+        self.assertIn('Law No. 25,326', request['body'])
+        self.assertIn(laws.LAW_NAME['ley_25326'], tracker.prepare(self.state, 1)[0]['subject'])
+        self.assertFalse(tracker.prepare_forms(self.state, match='B2BHint'))
+        self.state['profile']['place'] = 'mexico'
+        self.assertFalse(tracker.prepare_forms(self.state))
+        self.assertEqual([r['broker'] for r in tracker.prepare_forms(self.state, match='B2BHint')], ['more-b2bhint'])
 
     def test_a_seller_of_work_contacts_is_written_to_only_once_the_person_turns_it_on(self):  # issue 94
         registry.MORE_LIST = Path(self.folder.name, 'more.json')
@@ -327,7 +343,7 @@ class BrokerListTests(FdbCase):
         self.assertGreater(len(registry.usable(bundled['brokers'])), 100)
         for key, broker in bundled['brokers'].items():
             self.assertRegex(key, r'^(ca-\d+|or-[a-z]+-\d+|tx-\d+|more-[a-z0-9-]+|app-[a-z0-9-]+)$')
-            self.assertEqual(sorted(k for k in broker if k not in ('same_as', 'delete_url', 'export_url', 'only', 'business')), ['email', 'name', 'rights_url', 'source', 'website'])
+            self.assertEqual(sorted(k for k in broker if k not in ('same_as', 'delete_url', 'export_url', 'only', 'business', 'request_subject')), ['email', 'name', 'rights_url', 'source', 'website'])
             if 'business' in broker:
                 self.assertIs(broker['business'], True)
                 self.assertTrue(key.startswith('more-'), 'only a hand-added entry is marked as a seller of work contacts; registry entries are unchanged')
