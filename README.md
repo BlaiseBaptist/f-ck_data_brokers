@@ -126,6 +126,8 @@ Run `python fuck_data_brokers.py forms`. You get a page with a link to each brok
 
 Before you open one, `python fuck_data_brokers.py checkform req-1a2b3c4d` reads the form and tells you what it would take from you: what is required, what you can leave empty, and whether it insists on anything your letter never gave them, like a phone number, street address, birthday or ID. It reads the page only from the broker's own website or a known privacy form service (OneTrust, Google Forms and the like), with no cookies and nothing about you, and fills in nothing. When a reply says "use our form" and links to it, that link is the one kept.
 
+If your network requires an HTTPS proxy for a site, the tool skips that form check. It cannot verify which address the proxy would contact. You can still open the form yourself.
+
 If a form demands a photo of your ID, close the tab. They sell personal data. They are not getting more of it from you.
 
 Then tell the tool, so the request does not die there:
@@ -379,6 +381,7 @@ python fuck_data_brokers.py persona run tractor
 - **Let it pile up.** Once is a blip. Put `persona run tractor` on a schedule; `persona status` shows what you have worn.
 - **It needs** Chrome, Edge, Brave or Chromium. It uses a separate browser profile of its own, so your everyday browser, cookies and logins are never touched.
 - **It never** clicks, types, signs in or downloads, and it leaves alone any site whose robots file refuses automated visits.
+- **If the rules cannot be checked safely**, the persona skips the site. This includes sites that require an HTTPS proxy, point to a private address or redirect the robots request more than five times.
 
 It is not a perfect answer. It cannot change a record a broker holds under your name, and nobody can measure how much it muddies the rest. Ads and prices on your connection may start to follow the persona, so pick a harmless one. The letters delete. This is noise.
 
