@@ -77,10 +77,7 @@ def check(data):
 
 
 def own_folder():
-    folder = storage.home() / 'personas'
-    folder.mkdir(exist_ok=True)
-    storage.only_you(folder, 0o700)
-    return folder
+    return storage.private_folder(storage.home() / 'personas')
 
 
 def read(file):
@@ -119,7 +116,8 @@ def add(file):
     key = slug(persona['name'])
     if (SHIPPED / (key + '.json')).exists():
         raise errors.Oops('"' + persona['name'] + '" is the name of a persona that comes with the tool. Give yours another name.')
-    (own_folder() / (key + '.json')).write_text(json.dumps(persona, indent=1) + '\n', encoding='utf-8')
+    with storage.private_output(own_folder() / (key + '.json')) as saved:
+        saved.write((json.dumps(persona, indent=1) + '\n').encode('utf-8'))
     return dict(persona, key=key)
 
 
