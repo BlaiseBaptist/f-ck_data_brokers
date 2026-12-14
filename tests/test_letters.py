@@ -265,6 +265,31 @@ class LetterTests(FdbCase):
                 self.assertIn(contact, authority)
                 self.assertIn(site, instructions)
 
+    def test_western_balkans_ukraine_and_moldova_requests(self):
+        cases = [
+            ('albania', 'Article 19(2)', 'Article 15(2)', 'idp.al'),
+            ('bosnia_herzegovina', 'Article 23', 'Article 19', 'azlp.ba'),
+            ('kosovo', 'Article 21', 'Article 16', 'aip.rks-gov.net'),
+            ('montenegro', 'Article 15', 'Article 44', 'azlp.me'),
+            ('north_macedonia', 'Article 96', 'explicit consent', 'azlp.mk'),
+            ('serbia', 'Article 37', 'Article 30', 'poverenik.rs'),
+            ('ukraine', 'Article 8(2)(5)', 'Article 8(2)(6)', 'ombudsman.gov.ua'),
+            ('moldova', 'Article 21', 'Article 17', 'datepersonale.md'),
+        ]
+        transition = int(datetime.datetime(2027, 3, 18, 23, tzinfo=datetime.timezone.utc).timestamp())
+        for place, objection, erasure, site in cases:
+            with self.subTest(place=place), mock.patch.object(laws.clock, 'now', return_value=transition - 1):
+                request = self.sent_request(place)
+                law = request['law']
+                form = templates.form_text(self.state['profile'], law, request['ref'])
+                for phrase in (objection, erasure):
+                    self.assertIn(phrase, request['body'])
+                    self.assertIn(phrase, form)
+                self.assertIn(site, laws.REGULATOR[law][1])
+        with mock.patch.object(laws.clock, 'now', return_value=transition):
+            self.assertEqual(laws.request_text('me_pdpl'), laws.LAW_TEXT['policy'])
+            self.assertIn('Article 15(2)', laws.request_text('al_124'))
+
     def test_new_jersey_quotes_the_data_privacy_act_and_its_forty_five_days(self):
         self.assertEqual(laws.PLACES['new_jersey'], ('New Jersey', 'njdpa'))
         self.assertEqual(list(laws.PLACES)[-1], 'other', 'the catch-all stays last')

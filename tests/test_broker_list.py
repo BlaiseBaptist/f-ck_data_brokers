@@ -153,6 +153,14 @@ class BrokerListTests(FdbCase):
         self.assertEqual(found['more-recordowl']['email'], '')
         self.assertEqual(found['more-recordowl']['rights_url'], 'https://recordowl.com/contact?topic=data')
 
+    def test_kerko_points_to_the_profile_removal_instructions(self):
+        registry.MORE_LIST = self.more
+        kerko = registry.read_more()['more-kerko']
+        self.assertEqual(kerko['only'], ['kosovo'])
+        self.assertTrue(kerko['business'])
+        self.assertEqual(kerko['email'], '')
+        self.assertEqual(kerko['rights_url'], 'https://kerko.com/en/privacy')
+
     def test_a_seller_of_work_contacts_is_written_to_only_once_the_person_turns_it_on(self):  # issue 94
         registry.MORE_LIST = Path(self.folder.name, 'more.json')
         registry.MORE_LIST.write_text(json.dumps({'brokers': [

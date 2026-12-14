@@ -49,6 +49,14 @@ PLACES = {
     'singapore': ('Singapore', 'sg_pdpa'),
     'hong_kong': ('Hong Kong', 'hk_pdpo'),
     'taiwan': ('Taiwan', 'tw_pdpa'),
+    'albania': ('Albania', 'al_124'),
+    'bosnia_herzegovina': ('Bosnia and Herzegovina', 'ba_12'),
+    'kosovo': ('Kosovo', 'xk_06'),
+    'montenegro': ('Montenegro', 'me_pdpl'),
+    'north_macedonia': ('North Macedonia', 'mk_lpdp'),
+    'serbia': ('Serbia', 'rs_pdpl'),
+    'ukraine': ('Ukraine', 'ua_2297'),
+    'moldova': ('Moldova', 'md_195'),
     'other': ('Anywhere else', 'policy'),
 }
 US_PLACES = ('california', 'colorado', 'connecticut', 'delaware', 'indiana', 'iowa', 'kentucky', 'maryland', 'minnesota', 'montana', 'nebraska', 'new_hampshire', 'new_jersey', 'oregon', 'rhode_island', 'tennessee', 'texas', 'utah', 'virginia', 'us_other')  # every US choice: an entry for "another US state" names them all, and the US tips show for each
@@ -89,7 +97,15 @@ DEADLINE_DAYS = {'ccpa': 45, 'njdpa': 45, 'vcdpa': 45, 'mncdpa': 45, 'ndpa': 45,
                  'kr_pipa': 30,
                  'sg_pdpa': 30,
                  'hk_pdpo': 30,
-                 'tw_pdpa': 30, 'policy': 30}
+                 'tw_pdpa': 30,
+                 'al_124': 30,
+                 'ba_12': 30,
+                 'xk_06': 30,
+                 'me_pdpl': 30,
+                 'mk_lpdp': 30,
+                 'rs_pdpl': 30,
+                 'ua_2297': 30,
+                 'md_195': 30, 'policy': 30}
 
 LAW_NAME = {
     'ccpa': 'California Consumer Privacy Act deletion and opt-out request',
@@ -136,6 +152,14 @@ LAW_NAME = {
     'sg_pdpa': 'Singapore PDPA withdrawal of consent and deletion request',
     'hk_pdpo': 'Hong Kong direct marketing opt-out under sections 35G and 35L',
     'tw_pdpa': 'Taiwan PDPA objection to marketing and deletion request',
+    'al_124': 'Albania direct marketing objection and erasure request',
+    'ba_12': 'Bosnia and Herzegovina objection to direct marketing',
+    'xk_06': 'Kosovo objection to direct marketing and erasure request',
+    'me_pdpl': 'Montenegro objection to direct marketing and deletion request',
+    'mk_lpdp': 'North Macedonia withdrawal of direct marketing consent',
+    'rs_pdpl': 'Serbia objection to direct advertising and erasure request',
+    'ua_2297': 'Ukraine objection to processing of personal data',
+    'md_195': 'Moldova direct marketing objection and erasure request',
     'policy': 'Deletion request under your privacy policy',
 }
 
@@ -199,6 +223,14 @@ LAW_TEXT = {
     'sg_pdpa': "Where Singapore's Personal Data Protection Act 2012 applies, I give reasonable notice under section 16 that I withdraw any consent, including deemed consent, to collect, use or disclose my personal data. Please tell me the likely consequences and have your agents and data intermediaries stop too, except where the law permits or requires processing without consent. Under section 25, please stop retaining or de-identify data once its purpose is no longer served and retention is no longer necessary for legal or business purposes. For business contact information excluded by section 4(5), please remove my listing voluntarily.",
     'hk_pdpo': "Where Hong Kong's Personal Data (Privacy) Ordinance (Cap. 486) applies, I require you under section 35G to stop using my personal data for direct marketing, regardless of any earlier consent. Under section 35L I require you to stop providing my data to others for direct marketing and notify anyone to whom you provided it for that purpose to stop using it for direct marketing. Please do this without charge. I also ask you to delete my listing under your privacy policy.",
     'tw_pdpa': "Where Taiwan's Personal Data Protection Act applies, I object to the use of my personal data for marketing. Under Article 20, please stop using it for that purpose. Under Articles 3 and 11, please erase my data or stop processing or using it if the purpose has ended or the retention period has expired, subject to the statutory exceptions. If your processing is unlawful, please erase the data or stop the unlawful processing. Under Article 13, please decide the Article 11 request within 30 days. If necessary you may extend that period by up to 30 days with written reasons.",
+    'al_124': "Where Albania's Law No. 124/2024 applies, I object under Article 19(2) to processing for direct marketing, including related profiling. Please stop this processing under Article 19(3). I withdraw any consent. Under Article 15(2), please erase data you no longer need or for which no legal basis remains, as soon as possible and within 30 days of receiving this request, subject to the exceptions in the law.",
+    'ba_12': 'Where the Law on Personal Data Protection of Bosnia and Herzegovina applies, I object under Article 23 to processing my data for direct marketing, including related profiling. Please stop that processing. I withdraw any consent and request erasure without undue delay under Article 19 where the conditions for erasure are met. If you keep data, please identify the legal basis.',
+    'xk_06': "Where Kosovo's Law No. 06/L-082 applies, I object under Article 21 to the use of my data for direct marketing and related profiling. Please stop that processing. I withdraw any consent and request erasure under Article 16 wherever its conditions are met. If you have to keep an underlying public record, please explain why and remove any optional search listing or marketing profile.",
+    'me_pdpl': "Where Montenegro's Law on Personal Data Protection applies, I object under Article 15 to the processing of my personal data for direct marketing. I withdraw any consent. Under Article 44, please delete data that you process unlawfully within 15 days of this written request. Please also remove my listing voluntarily if you are allowed to keep it.",
+    'mk_lpdp': "Where North Macedonia's Law on Personal Data Protection applies, I withdraw any explicit consent I gave you to use my data for direct marketing. Under Article 96, please stop using my data for direct marketing, including related profiling. Please delete data you no longer have a lawful reason to keep and explain anything you retain.",
+    'rs_pdpl': "Where Serbia's Law on Personal Data Protection applies, I object under Article 37 to processing my personal data for direct advertising, including related profiling. Please stop that processing. I withdraw any consent and request erasure under Article 30 of data that are no longer necessary or have no remaining lawful basis. Please identify any exception you rely on.",
+    'ua_2297': "Where Ukraine's Law No. 2297-VI applies, I object under Article 8(2)(5) to processing my data for profiling, marketing or resale because it exposes me to unwanted contact and loss of control over my personal information. I withdraw any consent to that use. Under Article 8(2)(6), please destroy any personal data about me that you process unlawfully or that are inaccurate. Please explain the lawful basis for any continued processing.",
+    'md_195': "Where Moldova's Law No. 195/2024 applies, I object under Article 21 to the use of my data for direct marketing and related profiling. Please stop processing my data for those purposes. I withdraw any consent. Under Article 17, please erase data where the purpose has ended, no other lawful basis remains after withdrawal or my marketing objection requires erasure, subject to the statutory exceptions.",
     'policy': 'Under your privacy policy and any privacy law that applies where I live, I request that you delete the personal information you hold about me, stop publishing it, and confirm the action taken or the reason it is declined.',
 }
 
@@ -251,6 +283,14 @@ REGULATOR = {
     'sg_pdpa': ('the Personal Data Protection Commission of Singapore (PDPC)', "First raise the concern with the organisation's data protection officer. If it remains unresolved, use Report a Data Protection Concern at https://eservice.pdpc.gov.sg/ and include your correspondence. Business contact information is generally excluded under section 4(5)."),
     'hk_pdpo': ('the Privacy Commissioner for Personal Data, Hong Kong (PCPD)', 'Submit a signed complaint identifying the data user and explaining what happened. Include your opt-out request and evidence of any further marketing. The form and instructions are at https://www.pcpd.org.hk/english/publications/files/complaint_eng.pdf .'),
     'tw_pdpa': ("the authority responsible for the broker's industry in Taiwan", "Identify the business and the processing you object to. Keep the objection, any extension notice, the reply and evidence of continued marketing. Check which authority handles the sector before filing. Taiwan's privacy office publishes the current law and the commencement notes for changes in supervision at https://law.pdpc.gov.tw/EngLawContent.aspx?id=5&lan=E ."),
+    'al_124': ('the Albanian Commissioner for the Right to Information and Protection of Personal Data', "Use the personal data complaint form at https://idp.al/en/complain/ . Send the completed form to the Commissioner's Office by email, in person or by post. Include the request and the company's response."),
+    'ba_12': ('the Personal Data Protection Agency in Bosnia and Herzegovina', "File a written objection (prigovor) with the Agency. Identify yourself and the controller, describe the disputed processing and enclose the correspondence. See the Agency's guidance at https://www.azlp.ba/html2pdf.aspx?id=161 ."),
+    'xk_06': ('the Information and Privacy Agency of Kosovo (AIP)', 'Use https://aip.rks-gov.net/ankesat/ and choose Mbrojtja e të Dhënave Personale for personal data protection. Name the controller, describe the issue and include any relevant correspondence.'),
+    'me_pdpl': ("Montenegro's Agency for Personal Data Protection and Free Access to Information", 'Submit a request for protection of your rights (zahtjev za zaštitu prava) to the Agency, explaining the processing and what you asked the controller to do. Check its current forms at https://www.azlp.me/en/forms/search . A new law applies from 19 March 2027, so check the procedure for your filing date.'),
+    'mk_lpdp': ("North Macedonia's Personal Data Protection Agency (AZLP)", "Ask the Agency to determine whether your data protection rights were violated. Describe the processing and submit your request on paper or through the Agency's electronic form at https://azlp.mk/en/citizens/directions/request-for-determination-of-violation-of-the-right-to-protection-of-personal-data/ ."),
+    'rs_pdpl': ("Serbia's Commissioner for Information of Public Importance and Personal Data Protection", 'Submit a complaint (pritužba) identifying the controller and the processing you dispute. Include your request and any answer. The Commissioner explains how to file at https://poverenik.rs/zastita-podataka/kako-da-ostvarite-svoja-prava/?script=lat .'),
+    'ua_2297': ('the Ukrainian Parliament Commissioner for Human Rights', "Explain the reasons for your objection and include evidence of your request and any reply. Use the Commissioner's personal data guidance and contact options at https://ombudsman.gov.ua/en/zahist-personalnih-danih ."),
+    'md_195': ("Moldova's National Centre for Personal Data Protection (CNPDCP)", "Use the Centre's complaint procedure at https://datepersonale.md/about/plingeri-si-petitii/ . Name the controller and describe your previous request and any response. Follow the instructions to sign and submit the complaint."),
     'policy': ('', 'This tool has no complaint route configured for this location.'),
 }
 
@@ -262,4 +302,7 @@ def request_text(law):
     if law == 'dpdp' and clock.day(clock.now() + 5 * 3600 + 30 * 60) < '2027-05-13':
         return ("I live in India. Under your privacy policy, please delete my personal data, stop sharing it "
                 "and confirm in writing. I withdraw any consent I gave you to use or share it.")
+    # Montenegro, Official Gazette 133/2026. Do not keep quoting the previous Act after the transition.
+    if law == 'me_pdpl' and clock.day(clock.now() + 3600) >= '2027-03-19':
+        return LAW_TEXT['policy']
     return LAW_TEXT[law]

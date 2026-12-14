@@ -2601,6 +2601,17 @@
    ],
    "business": true,
    "checked": "2026-12-14"
+  },
+  {
+   "name": "Kerko",
+   "website": "https://kerko.com/en",
+   "rights_url": "https://kerko.com/en/privacy",
+   "evidence": "https://kerko.com/en/blog/te-dhenat-personale-dhe-publike",
+   "only": [
+    "kosovo"
+   ],
+   "business": true,
+   "checked": "2026-12-14"
   }
  ],
  "looked_at": {
@@ -2729,18 +2740,17 @@
   "Ukrainian Bureau of Credit Histories (UBKI)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
   "First All-Ukrainian Bureau of Credit Histories (PVBKI)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
   "International Bureau of Credit Histories (MBKI)": "Read 2026-11-29. Credit reporting, which this tool does not cover.",
-  "CompanyWall Business": "Read 2026-11-29. Company records that can name owners and managers. The tool has no place for the Western Balkans yet.",
+  "CompanyWall Business": "Checked 2026-12-14. It publishes company data including managers, but the group contact page does not establish a privacy route for named individuals in each national database.",
   "LRC BIS": "Read 2026-11-29. Business reports about companies; nothing read shows data about private people.",
   "Open Corporates Albania": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
-  "Kerko": "Read 2026-11-29. It republishes the owners named in the Kosovo business registry; a person named there can use the \"Request name removal\" button on the profile, or write to info@kerko.com. The tool has no place for Kosovo yet.",
-  "InfoBiz": "Read 2026-11-29. Business information reports. The tool has no place for Moldova yet.",
-  "YouControl": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
+  "InfoBiz": "Read 2026-12-14. Business information reports. The security policy describes data supplied by site users. No confirmed individual removal route for the reports.",
+  "YouControl": "Read 2026-12-14. It offers checks on individuals. Its data protection policy identifies website visitors and registered users as the people covered. No confirmed request route for individuals who appear only in a report.",
   "Opendatabot": "Read 2026-11-29. Its pages turned the reader away, so nothing could be confirmed.",
   "BH Telecom": "Read 2026-11-29. A phone company's own directory: a listing is changed or hidden by asking the phone company as its customer.",
   "Telekom Srbija (11811)": "Read 2026-11-29. A phone company's own directory: a listing is changed or hidden by asking the phone company as its customer.",
   "Orion Telekom Crna Gora": "Read 2026-11-29. A phone company's own directory: a listing is changed or hidden by asking the phone company as its customer.",
-  "Kyivstar": "Read 2026-11-29. A mobile operator's targeted SMS product built on its own subscribers' data. The tool has no place for Ukraine yet.",
-  "Vodafone Ukraine (Big Data Scoring)": "Read 2026-11-29. A mobile operator's scoring product built on its own subscribers' data. The tool has no place for Ukraine yet.",
+  "Kyivstar": "Read 2026-11-29. A mobile operator's targeted SMS product built on its own subscribers' data.",
+  "Vodafone Ukraine (Big Data Scoring)": "Read 2026-11-29. A mobile operator's scoring product built on its own subscribers' data.",
   "Intimate Merger (IM-DMP)": "Read 2026-11-29. An advertising audience platform keyed to browsers; its opt-out page offers browser tracking refusal, which a letter cannot do.",
   "Tokyo Shoko Research (TSR)": "Read 2026-11-29. It sells data on company executives and stops third-party provision on request, but its request address is shown only as an image and the request must come with an identity document. The tool never hands over ID.",
   "SK Planet (Planet AD DMP)": "Advertising audience segments. No verified route for looking up a person's record by name or email.",
