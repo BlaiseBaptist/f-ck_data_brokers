@@ -1,5 +1,7 @@
 """The law: which law a letter quotes for where you live, how long a broker gets, and where to complain."""
 
+from . import clock
+
 
 # Where you live decides which law your letter quotes.
 PLACES = {
@@ -118,7 +120,7 @@ LAW_NAME = {
     'ley_29733': 'Peru Law 29733 refusal of advertising use and suppression request',
     'ley_18331': 'Uruguay Law 18,331 withdrawal from advertising databases and suppression request',
     'il_privacy': 'Israel Protection of Privacy Law section 17F deletion demand',
-    'dpdp': 'India Digital Personal Data Protection Act, 2023, erasure request',
+    'dpdp': 'Personal data deletion request (India)',
     'kvkk': 'KVKK 11. madde kapsamında silme başvurusu (Türkiye Law No. 6698, Article 11 erasure request)',
     'policy': 'Deletion request under your privacy policy',
 }
@@ -166,9 +168,12 @@ LAW_TEXT = {
     'lopdp_ec': 'Under Article 16, item 2 of Ecuador\'s Organic Law on Personal Data Protection, I object to the processing of my personal data for direct marketing, including profiling; that item lets me object at any time, and the data must then stop being processed for those purposes. Under Article 8 I revoke any consent I gave, and under Article 15, item 6, I request the deletion of my personal data, free of charge, within the fifteen days that article sets. Article 16 also requires an answer to this objection within fifteen days. Under Article 12, item 6, tell me where my data came from.',
     'ley_29733': 'Under Article 26.5 of the Regulation of Peru\'s Personal Data Protection Law No. 29733 (Supreme Decree 016-2024-JUS), I refuse, revoke and object to the processing of my personal data for advertising and commercial prospecting. That article gives me this right in all cases, requires a simple and free means for the request and an answer within ten business days, and says it may be no harder than giving consent. Under Article 13.7 of the Law I revoke any consent I gave, and under Article 21 I exercise my right to prevent my personal data from being supplied to others. Under Article 20 I also request the suppression of my personal data, and that you tell anyone to whom you transferred it.',
     'ley_18331': 'Under Article 21 of Uruguay\'s Personal Data Protection Law No. 18,331, I request the withdrawal or blocking of my data from your databases used for advertising, commercial prospecting, sale or similar activities; the article lets me ask for this at any time. Under Article 15 I also request the suppression of my personal data. That article gives you at most five business days from receipt to do it or to give your reasons, makes it free of charge, and requires you to notify anyone to whom you communicated the data within the fifth business day.',
-    # India: sections 3 to 17 of the Act and rules 3 and 5 to 16 come into force on 13 May 2027 (G.S.R. 843(E) and rule 1(4), both 13 November 2025).
-    'dpdp': 'Under section 12(3) of India\'s Digital Personal Data Protection Act, 2023 (Act No. 22 of 2023), I request that you erase the personal data you hold about me. Under section 6(4) I withdraw any consent I gave you to process it. Under section 8(7) you must erase personal data once consent is withdrawn or the purpose it was collected for is no longer served, unless a law requires you to keep it, and you must have your processors erase it too. Under section 13 and rule 14(3) of the Digital Personal Data Protection Rules, 2025, you must give me a readily available means of grievance redressal and answer it within a period not exceeding ninety days. '
-            'These sections and that rule come into force on 13 May 2027; until then I make this request under your own privacy policy. Please erase my personal data now, without waiting for that date, and tell me when you have.',
+    # Sections 11 and 12 apply to processing based on prior consent, including section 7(a).
+    'dpdp': "Where India's Digital Personal Data Protection Act, 2023 applies, I withdraw under section 6(4) any consent I gave you to process my personal data. "
+            "For personal data I previously consented to your processing, including under section 7(a), I request a summary of the data and processing and details of sharing as provided in section 11. "
+            "Under section 12(1) and section 12(3), please erase that data unless you need to retain it for the specified purpose or to comply with the law. "
+            "Please also have your processors erase the data as required by section 8(7). If you keep any data, please explain why. "
+            "For anything outside the Act, I ask you to delete my data and stop sharing it under your privacy policy.",
     # Türkiye: the Communiqué on the Procedures and Principles of Applications to the Data Controller (Official Gazette 10 March 2018, No. 30356) Article 4(2) takes applications in Turkish, so the request is in Turkish, followed by the same request in English.
     'kvkk': '6698 sayılı Kişisel Verilerin Korunması Kanunu\'nun (KVKK) 11 inci maddesinin birinci fıkrasının (e) bendi uyarınca, hakkımda işlediğiniz kişisel verilerin 7 nci madde çerçevesinde silinmesini veya yok edilmesini, (f) bendi uyarınca da bu işlemin kişisel verilerimin aktarıldığı üçüncü kişilere bildirilmesini talep ediyorum. '
             '(a), (b) ve (ç) bentleri uyarınca kişisel verilerimi işleyip işlemediğinizi ve yurt içinde veya yurt dışında hangi üçüncü kişilere aktardığınızı bildirmenizi de istiyorum. '
@@ -219,9 +224,20 @@ REGULATOR = {
     'ctdpa': ('the Connecticut Attorney General', 'The Attorney General has exclusive authority to enforce the Act (Conn. Gen. Stat. section 42-525(a)), and it gives no private right of action (section 42-525(d)). Start from the Attorney General\'s complaint page, https://portal.ct.gov/ag/common/complaint-form-landing-page , and choose "Consumer Data Privacy" as the subject on its e-complaint form; attach your request and any reply. A company that denies your appeal must give you an online mechanism, if available, or other method through which you may contact the Attorney General to submit a complaint (section 42-518(d)).'),
     'tipa': ('the Tennessee Attorney General', "The attorney general and reporter has exclusive authority to enforce the Act (Tenn. Code Ann. 47-18-3313(a)), and a violation is not the basis for a private right of action (Tenn. Code Ann. 47-18-3313(e)). The Attorney General's Division of Consumer Affairs takes complaints under the Act through its complaint page, https://www.tn.gov/attorneygeneral/working-for-tennessee/consumer/file-a-complaint.html ; attach your request and any reply. A company that denies your appeal must give you an online mechanism, if available, or other method through which you may contact the attorney general and reporter to submit a complaint (Tenn. Code Ann. 47-18-3304(c))."),
     'us_other': ('your state attorney general', 'Most US state privacy laws are enforced by the state attorney general. Search for your state attorney general\'s consumer complaint form.'),
-    'dpdp': ('the Data Protection Board of India', 'Section 27(1)(b) of the DPDP Act, 2023 lets you complain to the Data Protection Board of India, and section 13(3) asks you to use the company\'s own grievance route first; section 29 gives an appeal from the Board to the Telecom Disputes Settlement and Appellate Tribunal. These sections, and the company\'s duty to answer a grievance within the period it publishes (at most ninety days, rule 14(3) of the DPDP Rules, 2025), come into force on 13 May 2027. The Board\'s portal, https://dpbi.gov.in , opened in November 2026 for Consent Manager registrations. Until May 2027, write to the grievance officer the company names on its privacy page, keep your letters and its replies, and complain to the Board once that date has passed.'),
+    'dpdp': ("the company's grievance officer", "Use the grievance procedure on the company's privacy page and keep your request and the replies. "
+             "For processing covered by the Digital Personal Data Protection Act, 2023 from 13 May 2027, first exhaust that procedure (section 13(3)). "
+             "The company's published time to answer a grievance cannot exceed ninety days (rule 14(3) of the DPDP Rules, 2025). "
+             "If the grievance remains unresolved, you can then complain to the Data Protection Board of India under section 27(1)(b). See https://dpbi.gov.in ."),
     'kvkk': ('the Personal Data Protection Board (Kişisel Verileri Koruma Kurulu)', 'Article 14 of the KVKK lets you complain to the Board once the company has refused your request, answered it inadequately or not answered within thirty days; you cannot complain without asking the company first (Article 14(2)), and your letter is that request. Complain within thirty days of learning the company\'s answer, and in any case within sixty days of the day your request reached it (Article 14(1)): do not wait out the reminders. File online in the Authority\'s complaint module, https://sikayet.kvkk.gov.tr : it signs you in through e-Devlet with your T.C. identity number and e-Devlet password, and takes a complaint only once your profile is complete, with your identity details from MERNIS and your NVI address number. Enter the date of your request and upload it, and any reply with its date, as PDF or image files; the module refuses a complaint before the company\'s thirty days have passed (the Authority\'s guide: https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/1624cbad-5ea1-4d73-8519-4a4835eebdb3.pdf ). Without e-Devlet, write by post to Kişisel Verileri Koruma Kurumu, Nasuh Akar Mahallesi 1407. Sok. No:4, 06520 Çankaya/Ankara, and enclose your request and any reply. A complaint without your name, signature and home or work address is not examined (Article 15(2) and section 6 of Law No. 3071). The Board has sixty days to answer, and silence counts as a refusal (Article 15(4)): https://www.kvkk.gov.tr/Icerik/2063/Sikayet-Hakki'),
     'policy': ('', 'This tool has no complaint route configured for this location.'),
 }
 
 NOTICE_DAYS = 7
+
+
+def request_text(law):
+    # G.S.R. 843(E)(c), 13 November 2025. Use the date in India even when the computer is elsewhere.
+    if law == 'dpdp' and clock.day(clock.now() + 5 * 3600 + 30 * 60) < '2027-05-13':
+        return ("I live in India. Under your privacy policy, please delete my personal data, stop sharing it "
+                "and confirm in writing. I withdraw any consent I gave you to use or share it.")
+    return LAW_TEXT[law]

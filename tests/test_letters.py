@@ -1,8 +1,10 @@
 """Letters: each place quotes its own law, and nothing beyond what the law says."""
 
+import datetime
 import email
 import email.policy
 from pathlib import Path
+from unittest import mock
 
 from fuck_data_brokers import laws, person, replies, roster, templates, tracker
 
@@ -15,7 +17,7 @@ class LetterTests(FdbCase):
                  'uk': 'UK General Data Protection Regulation', 'brazil': 'Law No. 13,709/2018', 'australia': 'Australian Privacy Principle 7.6', 'new_zealand': 'Privacy Act 2020',
                  'switzerland': 'Article 30 paragraph 2 letter b', 'mexico': 'Article 24 of Mexico', 'south_africa': 'section 11(3)(b)', 'japan': 'Article 27, paragraph (2)',
                  'chile': 'Law No. 19.628', 'argentina': 'Law No. 25,326', 'colombia': 'Law 1581 of 2012', 'ecuador': 'Organic Law on Personal Data Protection',
-                 'peru': 'Law No. 29733', 'uruguay': 'Law No. 18,331', 'israel': 'section 17F(b)', 'india': 'section 12(3)', 'turkey': '6698 sayılı', 'other': 'your privacy policy'}
+                 'peru': 'Law No. 29733', 'uruguay': 'Law No. 18,331', 'israel': 'section 17F(b)', 'india': 'your privacy policy', 'turkey': '6698 sayılı', 'other': 'your privacy policy'}
         for place, cite in cites.items():
             state = {'profile': None, 'brokers': {}, 'requests': {}}
             person.set_profile(state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', 'CA', 'USA', place)
@@ -209,24 +211,37 @@ class LetterTests(FdbCase):
         for body in (chile['body'], israel['body']):
             self.assertNotIn('General Data Protection Regulation', body)
 
-    def test_india_quotes_the_dpdp_act_and_says_plainly_when_the_right_starts(self):
+    def test_india_switches_letters_and_forms_at_midnight_in_india(self):
         self.assertEqual(laws.PLACES['india'], ('India', 'dpdp'))
-        self.assertEqual(list(laws.PLACES)[-1], 'other', 'the catch-all stays last')
-        request = self.sent_request('india')
-        for words in ('Digital Personal Data Protection Act, 2023', 'Act No. 22 of 2023', 'section 12(3)', 'section 6(4)', 'section 8(7)', 'section 13',
-                      'Digital Personal Data Protection Rules, 2025', 'rule 14(3)', 'within a period not exceeding ninety days', '13 May 2027',
-                      'erase my personal data now, without waiting for that date'):
-            self.assertIn(words, request['body'])
-        self.assertNotRegex(request['body'], r'within (one month|\d+ days)|thirty days', 'the Act fixes no time to erase, so the letter claims none')
-        self.assertNotRegex(request['body'].lower(), r'attach|enclos|copy of my|identity document', 'the letter offers no identity document')
-        self.assertNotIn('General Data Protection Regulation', request['body'])
+        start = datetime.datetime(2027, 5, 12, 18, 30, tzinfo=datetime.timezone.utc).timestamp()
+        with mock.patch.object(laws.clock, 'now', return_value=int(start) - 1):
+            request = self.sent_request('india')
+            form = templates.form_text(self.state['profile'], request['law'], request['ref'])
+            for text in (request['body'], form):
+                self.assertIn('Under your privacy policy', text)
+                self.assertIn('stop sharing it and confirm in writing', text)
+                self.assertNotIn('section 12', text)
+            self.assertNotIn('Digital Personal Data Protection Act', request['subject'])
+            replies.read_reply(self.state, request['ref'], 'Your request has been denied.')
+            tracker.mark_sent(self.state, [request['ref']])
+            notice = replies.read_reply(self.state, request['ref'], 'Your request has been denied.')['answer']
+            self.assertIn('grievance officer', notice['body'])
+            self.assertNotIn('Data Protection Board', notice['body'])
+
+        with mock.patch.object(laws.clock, 'now', return_value=int(start)):
+            letter = tracker.prepare(self.state, 1)[0]
+            form = templates.form_text(self.state['profile'], letter['law'], letter['ref'])
+            for text in (letter['body'], form):
+                for words in ('Digital Personal Data Protection Act, 2023', 'section 12(1)', 'section 12(3)', 'section 6(4)',
+                              'section 8(7)', 'section 7(a)', 'section 11', 'previously consented', 'specified purpose', 'comply with the law'):
+                    self.assertIn(words, text)
+                self.assertNotRegex(text.lower(), r'within (one month|\d+ days)|thirty days|ninety days|identity document')
+            self.assertNotIn('section 12', request['body'], 'a sent letter stays as sent')
         self.assertEqual(laws.DEADLINE_DAYS['dpdp'], 30)
-        replies.read_reply(self.state, request['ref'], 'Your request has been denied.')
-        tracker.mark_sent(self.state, [request['ref']])  # the answer went out; they refused again
-        notice = replies.read_reply(self.state, request['ref'], 'Your request has been denied.')['answer']
-        self.assertIn('Data Protection Board of India', notice['body'])
-        self.assertIn('dpbi.gov.in', laws.REGULATOR['dpdp'][1])
-        self.assertIn('13 May 2027', laws.REGULATOR['dpdp'][1], 'the complaint and inquiry powers are not open before that date')
+        officer, advice = laws.REGULATOR['dpdp']
+        self.assertIn('grievance officer', officer)
+        for words in ('13 May 2027', 'section 13(3)', 'rule 14(3)', 'ninety days', 'Data Protection Board of India', 'dpbi.gov.in'):
+            self.assertIn(words, advice)
 
     def test_new_jersey_quotes_the_data_privacy_act_and_its_forty_five_days(self):
         self.assertEqual(laws.PLACES['new_jersey'], ('New Jersey', 'njdpa'))
