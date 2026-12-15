@@ -416,5 +416,3 @@ From data brokers with love.
 - The people who make this tool are not responsible for how anyone uses it.
 
 The policy covers every version since the first release on 26 November 2026, and every version after it.
-
-[![f-ck_data_brokers MCP server](https://glama.ai/mcp/servers/gary23w/f-ck_data_brokers/badges/score.svg)](https://glama.ai/mcp/servers/gary23w/f-ck_data_brokers)
