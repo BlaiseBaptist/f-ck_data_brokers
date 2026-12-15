@@ -6,7 +6,7 @@ strangers, and then act confused when you object. This tool makes them delete yo
 No dependencies. Everything stays on your computer.
 
     fuck-data-brokers          manual mode: a menu, no AI needed
-    fuck-data-brokers mcp      let your AI drive it over MCP
+    fuck-data-brokers mcp      start the built-in MCP server locally over stdin and stdout
     fuck-data-brokers auto     the whole routine in one go; schedule it
     fuck-data-brokers --help   every command
 
