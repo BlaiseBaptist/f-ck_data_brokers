@@ -126,6 +126,27 @@ class BrokerListTests(FdbCase):
         person.set_profile(self.state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', '', 'Austria', 'eu')
         self.assertEqual(local & {r['broker'] for r in tracker.prepare(self.state, 9999)}, local, 'someone in the European Union is')
 
+    def test_eu_directories_and_the_joint_czech_and_slovak_office(self):
+        registry.MORE_LIST = self.more
+        listed = registry.read_more()
+        bundled = json.loads(registry.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers']
+        keys = {key for key, entry in listed.items() if any(word in entry['name'] for word in
+                ('AddressPoint AB', 'Dun & Bradstreet Czech', 'Dun & Bradstreet Slovakia', 'Infoservice i Kalmar', 'SUPEReROI', 'TSmedia'))}
+        self.assertEqual(len(keys), 5)
+        for key in keys:
+            self.assertEqual(listed[key]['only'], ['eu'])
+            self.assertEqual(bundled[key], listed[key])
+        self.person('california')
+        roster.take(self.state, {key: listed[key] for key in keys})
+        self.assertFalse(keys.intersection(r['broker'] for r in tracker.prepare_forms(self.state, 9999)))
+        self.state['profile']['place'] = 'eu'
+        letters = [r['broker'] for r in tracker.prepare(self.state, 9999) if r['broker'] in keys]
+        self.assertCountEqual(letters, ['more-addresspoint-ab', 'more-dun-bradstreet-czech-republic-and-slovakia',
+                                        'more-infoservice-i-kalmar-ab', 'more-tsmedia-telefonski-imenik-slovenije-tis'])
+        forms = [r['broker'] for r in tracker.prepare_forms(self.state, 9999) if r['broker'] in keys]
+        self.assertEqual(len(forms), 1)
+        self.assertEqual(listed[forms[0]]['rights_url'], 'https://adressfakta.se/registerutdrag/')
+
     def test_allpeople_uses_its_removal_tool_only_for_us_work_contacts(self):
         registry.MORE_LIST = self.more
         key = 'more-allpeople'
