@@ -336,6 +336,8 @@ def do_inbox(state):
         inbound.imap_host(state['profile'])
         found = inbound.inbox(state, mail_password(state['profile'], 'IMAP'), missing=missing)
     print('\n\n'.join(item['broker'] + ': ' + item['meaning'] for item in found) or 'No new replies.')
+    if state.get('to_read'):
+        print('\nSet aside by an automatic run, for you to read in your mailbox:\n' + '\n'.join(state.pop('to_read')))
     if missing:
         print('\n' + inbound.MISSING_FOLDERS + ', '.join(missing))
     if any(item['answer'] and item['answer'].get('to', True) for item in found):
@@ -609,3 +611,5 @@ def do_auto(state, limit, send, read):
     if done['complaints_ready']:
         print('Brokers to complain about: ' + str(done['complaints_ready']) + '   run "chase" to see where')
     print('\n'.join(done['notes']), end='\n' if done['notes'] else '')
+    if done.get('replies'):
+        print('\n' + '\n\n'.join(item['broker'] + ': ' + item['meaning'] for item in done['replies']))
