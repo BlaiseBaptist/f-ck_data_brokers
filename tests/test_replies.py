@@ -559,6 +559,20 @@ class ReplyTests(FdbCase):
         }.items():
             self.assertEqual(replies.classify(text), kind, text)
 
+    def test_rules_people_sent_in_from_issue_168(self):
+        # Three of the eleven go in. "We will promptly fulfill your request" is a promise, so it is a receipt and not "done".
+        for text, kind in {
+            'Please resubmit using the form linked in our privacy policy.': 'use_form',
+            'Acme has none of the personal data provided.': 'no_record',
+            'Acme has none of the personal data provided. To search further, please send a copy of your ID.': 'wants_id',
+            'We will promptly fulfill your request using the information you provided.': 'received',
+            # Left out: "we only process verified requests" taught as click_link would hide an ID demand, and
+            # "has been updated" taught as received would hide a refusal.
+            'We only process verified requests. Please reply with a copy of your government-issued photo ID.': 'wants_id',
+            'Our privacy policy has been updated. We cannot process requests sent by an authorized agent.': 'refused',
+        }.items():
+            self.assertEqual(replies.classify(text), kind, text)
+
     def test_an_auto_reply_that_says_it_confirms_nothing_closes_nothing(self):
         # Issue 138: an auto-responder said the request "has been processed" only to say it does not confirm that.
         for text, kind in {
