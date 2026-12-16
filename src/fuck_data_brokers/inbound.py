@@ -240,7 +240,8 @@ def inbox(state, password=None, connect=None, missing=None, interactive=False):
     provider, nobody in between. It only looks, it changes nothing there, and it asks only for mail about your requests:
     mail whose subject carries one of your references, bounces, whose copy of your letter carries one, and mail from the
     domain of a broker with an open request, when no other open request shares that domain, since many brokers write
-    back without the reference; all of it from the day the letter went out. It asks the server once for the list and
+    back without the reference, and mail from the few privacy-request platforms in PLATFORMS, which counts only when it
+    quotes one of your references; all of it from the day the letter went out. It asks the server once for the list and
     once for the senders and subjects, and downloads only the messages it reads. A reply is acted on only when it comes from the broker's
     own mail domain and names the request, or is a bounce that names the address the letter goes to now and says the
     letter failed. Mail from the broker's domain that does not name the request, such as a receipt from a company you
@@ -261,13 +262,15 @@ def inbox(state, password=None, connect=None, missing=None, interactive=False):
         ref = next((r for r in re.findall(r'req-[0-9a-f]{8}', str(subject).lower()) if r in sent), None)
         if ref:
             return ref, 'subject', None
-        if platform(sender):  # the reference is in the body, looked for once it is downloaded
-            return None, 'platform', None
         refs = [r for r in domains.get(addresses.plain_domain(sender), []) if not arrived or arrived >= sent[r]['sent_at'] - clock.DAY]
         if sender.split('@')[0] in DAEMONS:
             return None, 'bounce', refs[0] if len(refs) == 1 else None
         if len(refs) == 1:
             return refs[0], 'domain', None
+        # Last, so a broker whose own address is on a platform (FamilyTreeNow on its own Zendesk subdomain) is matched by its domain
+        # as before. The reference is in the body, looked for once it is downloaded.
+        if platform(sender):
+            return None, 'platform', None
 
     def consume(pick, raw):
         ref, how, fallback = pick
