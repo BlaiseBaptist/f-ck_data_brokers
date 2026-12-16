@@ -2151,16 +2151,6 @@
    "checked": "2026-12-08"
   },
   {
-   "name": "Reworld Media (Unify Group)",
-   "email": "dpd@reworldmedia.com",
-   "website": "https://www.reworldmedia.com",
-   "evidence": "https://www.reworldmedia.com/mentions-legales/politique-des-donnees-a-caractere-personnel-et-cookies",
-   "only": [
-    "eu"
-   ],
-   "checked": "2026-12-08"
-  },
-  {
    "name": "Trésor du Patrimoine",
    "email": "rgpd@tresordupatrimoine.fr",
    "website": "https://www.tresordupatrimoine.fr",
@@ -4041,6 +4031,11 @@
    "name": "Insight Data Solutions LLC",
    "checked": "2026-12-15",
    "why": "The website and mailbox identify Innovative Database Solutions, listed separately. No independent route for Insight was verified at https://idatabasesolutions.com/privacy/."
+  },
+  "more-reworld-media-unify-group": {
+   "name": "Reworld Media (Unify Group)",
+   "checked": "2026-12-16",
+   "why": "Reworld Media's data protection desk wrote on 2026-12-16 that it is not a data broker, that the people named are not necessarily its contacts and that it cannot provide or verify their contact information. It asked to be taken off the list and sent no more of these requests."
   }
  }
 }
