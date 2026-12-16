@@ -3674,6 +3674,14 @@
    "rights_url": "https://www.amerilist.com/data-privacy-rights-request/",
    "checked": "2026-12-16",
    "why": "Texas lists the general mailbox (see \"dead\"). AmeriList's privacy policy (last updated December 2026) names this address as its privacy contact and for requests by email, beside its Data Privacy Request Form."
+  },
+  "ca-1396": {
+   "name": "The People Searchers LLC",
+   "email": "support@peoplesearcher.com",
+   "rights_url": "https://www.peoplesearcher.com/optOut/name/landing",
+   "preferred": true,
+   "checked": "2026-12-16",
+   "why": "California lists the opt-out page as http://peopesearcher.cm; (a misspelled name and a .cm domain). The company's California Attorney General registration gives https://www.peoplesearcher.com/optOut/name/landing for opt-out and CCPA requests, the page the \"Do Not Sell My Info\" link on its homepage opens, and keeps support@peoplesearcher.com as its email."
   }
  },
  "same": {
