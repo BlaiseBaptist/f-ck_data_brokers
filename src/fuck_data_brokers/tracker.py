@@ -231,8 +231,15 @@ def form_problem(state, ref, reason):
                any('  Reply: bounced.' in line or '  Bounced: ' in line for line in request.get('log', ())))
     previous = request['state']
     if not request['sent_at'] or not to or bounced:
+        # Issue 164: say which of the three it is. A submitted form sets sent_at too, so "sent" alone does not mean emailed;
+        # and a refresh of the list can take away an address after a letter went to it.
+        emailed = any('  Sent. ' in line for line in request.get('log', ()))
+        why = ('Your letter to ' + to + ' bounced.' if bounced and to else
+               'Your letter went out, but the broker list no longer has a working email address for them.' if emailed and not to else
+               'They take requests only through their form, and nothing went to them by email.' if not to else
+               'Nothing has gone to them by email yet.')
         request.update(state='form_blocked', form_previous=previous)
-        result['meaning'] = ('This request is on hold. There is no working email thread to follow up on. '
+        result['meaning'] = ('This request is on hold. ' + why + ' So there is no email thread to follow up on. '
                              'Check the broker’s privacy page for another route. Run "formproblem ' + ref + ' retry" to resume.')
     else:
         kind = result['kind']

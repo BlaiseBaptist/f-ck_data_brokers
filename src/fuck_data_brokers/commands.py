@@ -590,8 +590,7 @@ def do_form_problem(state, ref=None, reason=None):
         if records.form_waiting(state['requests'][result['ref']]):
             print(pages.write_forms_page(state))
     else:
-        print('\nThis request is on hold. There is no working email thread to follow up on. '
-              'Check the broker’s privacy page for another route. Use "formproblem" with the saved reference and "retry" to resume.')
+        print('\n' + result['meaning'])
 
 
 def do_checkform(state, ref, url=''):
