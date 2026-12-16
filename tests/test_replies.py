@@ -887,6 +887,14 @@ class ReplyTests(FdbCase):
         ]:
             self.assertEqual(replies.classify(text), kind, text)
 
+    def test_nothing_held_in_one_part_of_the_business_leaves_the_request_open(self):
+        # A search of one database, product or country cannot settle the whole request.
+        for text in ['We do not hold any personal data about you in our marketing database.',
+                     'We do not hold any personal data relating to you in our UK systems, but our US affiliate may.',
+                     'We do not hold any personal information concerning you in this particular product.',
+                     'We do not hold any personal data matching you in our consumer files at this time.']:
+            self.assertNotEqual(replies.classify(text), 'no_record', text)
+
     def test_a_link_to_click_is_explained_and_never_followed_or_answered(self):
         request = self.sent_request()
         result = replies.read_reply(self.state, request['ref'], 'Please click the link below to verify your email address.')
