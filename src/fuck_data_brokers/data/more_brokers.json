@@ -3847,10 +3847,10 @@
   "ca-1396": {
    "name": "The People Searchers LLC",
    "email": "support@peoplesearcher.com",
-   "rights_url": "https://www.peoplesearcher.com/optOut/name/landing",
+   "rights_url": "https://www.peoplesearcher.com/api/helper/optOutLight/search?type=removal",
    "preferred": true,
    "checked": "2026-12-16",
-   "why": "California lists the opt-out page as http://peopesearcher.cm; (a misspelled name and a .cm domain). The company's California Attorney General registration gives https://www.peoplesearcher.com/optOut/name/landing for opt-out and CCPA requests, the page the \"Do Not Sell My Info\" link on its homepage opens, and keeps support@peoplesearcher.com as its email."
+   "why": "California lists the opt-out page as http://peopesearcher.cm; (a misspelled name and a .cm domain). The company's privacy policy sends people to \"Remove My Information\", this page, to take a record off the site, and its Contact Us page gives support@peoplesearcher.com."
   }
  },
  "same": {
