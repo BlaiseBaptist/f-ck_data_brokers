@@ -376,6 +376,26 @@ class ReplyTests(FdbCase):
             result = replies.read_reply(self.state, ref, team.format(d=domain, inbox=inbox))
             self.assertEqual((result['kind'], broker['email']), ('moved', inbox + '@' + domain), inbox)
 
+    def test_a_general_inbox_that_names_its_privacy_team_moves_the_letter(self):
+        # Issue 173: AmeriList's automatic answer from the general mailbox Texas lists. Its last line carries the taught
+        # "does not constitute confirmation" (received), which must not hide the address it names.
+        reply = ('Thank you for contacting AmeriList. Please be advised that you have reached the incorrect email address for '
+                 'privacy-related removal requests. All privacy inquiries, data removal requests, and opt-out requests should be '
+                 'directed to our dedicated Privacy Compliance Department at: privacy.compliance@{d} Kindly resend your request to '
+                 'the email address above to ensure it is received and handled by the appropriate department. Thank you for your '
+                 'cooperation and understanding. Best regards, AmeriList Please note: This is an automated response and does not '
+                 'constitute confirmation that your removal request has been processed.')
+        request = self.sent_request('california')
+        broker = self.state['brokers'][request['broker']]
+        domain = broker['email'].split('@')[1]
+        broker['email'] = 'info@' + domain  # the letter went to the general inbox
+        result = replies.read_reply(self.state, request['ref'], reply.format(d=domain))
+        self.assertEqual((result['kind'], broker['email'], request['state']), ('moved', 'privacy.compliance@' + domain, 'draft'))
+        # A receipt that sends questions somewhere else moves nothing.
+        for receipt in ('Thank you, we have received your request. Any questions should be directed to support@{d}.',
+                        'We received your request and will respond within 45 days. Questions about this policy should be sent to legal@{d}.'):
+            self.assertEqual(replies.classify(receipt.format(d=domain)), 'received', receipt)
+
     def test_we_got_it_and_it_is_pending_is_not_a_refusal(self):
         # A refusal refuses; "not yet" and "if we cannot" do not.
         for text in (

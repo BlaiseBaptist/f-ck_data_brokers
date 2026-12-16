@@ -126,6 +126,27 @@ class BrokerListTests(FdbCase):
         person.set_profile(self.state, 'Avery Exampleton', 'avery@example.com', 'Sampleville', '', 'Austria', 'eu')
         self.assertEqual(local & {r['broker'] for r in tracker.prepare(self.state, 9999)}, local, 'someone in the European Union is')
 
+    def test_a_letter_sent_to_a_mailbox_found_dead_goes_again_to_the_address_found(self):
+        # Issue 173: someone who wrote to AmeriList's registry mailbox before the list knew it is the wrong one gets the same
+        # letter ready for the address found on its own pages. A change of address that is not a dead one resends nothing.
+        registry.MORE_LIST = self.more
+        raw = json.loads(registry.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers']
+        key, new = 'tx-20240025', registry.corrections()['found']['tx-20240025']['email']
+        self.assertIn(raw[key]['email'], registry.corrections()['dead'])
+        self.person('california')
+        self.state['brokers']['me-moving'] = {'name': 'Moving Example', 'email': 'privacy@moving.example.com', 'website': 'https://moving.example.com'}
+        roster.take(self.state, {key: raw[key]})
+        sent = [tracker.prepare(self.state, match=name)[0] for name in ('Amerilist', 'Moving Example')]
+        tracker.mark_sent(self.state, [request['ref'] for request in sent])
+        amerilist, moving = (self.state['requests'][request['ref']] for request in sent)
+        first_sent = amerilist['sent_at']
+        roster.take(self.state, {key: registry.usable(raw)[key], 'me-moving': {**self.state['brokers']['me-moving'], 'email': 'dpo@moving.example.com'}})
+        self.assertEqual((amerilist['state'], amerilist['sent_at']), ('draft', first_sent))
+        self.assertIn('To: ' + new, Path(amerilist['draft']).read_text(encoding='utf-8'))
+        self.assertEqual(moving['state'], 'sent', 'an address that was never found dead keeps the letter already sent there')
+        tracker.mark_sent(self.state, [amerilist['ref']])
+        self.assertEqual((amerilist['state'], amerilist['sent_at']), ('sent', first_sent))
+
     def test_publicrecords_takes_email_and_keeps_its_listing_removal_form(self):
         registry.MORE_LIST = self.more
         key = 'more-publicrecords-us'
@@ -289,7 +310,7 @@ class BrokerListTests(FdbCase):
             self.assertIn(raw[key]['same_as'], brokers)
         for key in ('ca-1350', 'tx-20250120', 'ca-1234', 'or-data-00313', 'tx-20250174'):
             self.assertNotIn(key, brokers)
-        for key in ('ca-1173', 'ca-1421', 'ca-1746'):
+        for key in ('ca-1173', 'ca-1421', 'ca-1746', 'tx-20240025'):  # tx-20240025: AmeriList, issue 173
             self.assertEqual(brokers[key]['email'], registry.corrections()['found'][key]['email'])
             self.assertNotEqual(brokers[key]['email'], raw[key]['email'])
         self.person('california')
