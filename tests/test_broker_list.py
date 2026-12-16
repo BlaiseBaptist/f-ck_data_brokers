@@ -147,6 +147,23 @@ class BrokerListTests(FdbCase):
         tracker.mark_sent(self.state, [amerilist['ref']])
         self.assertEqual((amerilist['state'], amerilist['sent_at']), ('sent', first_sent))
 
+    def test_five_australian_sellers_from_issues_184_to_188(self):
+        registry.MORE_LIST = self.more
+        bundled = json.loads(registry.BUNDLED_LIST.read_text(encoding='utf-8'))['brokers']
+        found = registry.read_more()
+        for key, domain, only in (('more-conexum-pty', 'conexum.com.au', ['australia', 'new_zealand']),
+                                  ('more-data-solutions-australia-pty', 'dsadata.com.au', ['australia']),
+                                  ('more-id4me-pty', '', ['australia', 'new_zealand']),  # removal form only
+                                  ('more-person-lookup', '', ['australia']),  # it takes removals only through its form
+                                  ('more-thryv-australia-pty-thryv-data-formerly-sensis-data-solutions', 'thryv.com', ['australia'])):
+            self.assertEqual(found[key], bundled[key], key)
+            self.assertEqual((found[key]['email'].partition('@')[2], found[key]['only']), (domain, only), key)
+        self.assertEqual(found['more-person-lookup']['rights_url'], 'https://personlookup.com.au/removals')
+        self.assertEqual(found['more-id4me-pty']['rights_url'], 'https://admin.id4me.me/remove')
+        self.assertEqual(found['more-thryv-australia-pty-thryv-data-formerly-sensis-data-solutions']['rights_url'], 'https://www.thryv.com/privacy/')
+        looked_at = json.loads(registry.MORE_LIST.read_text(encoding='utf-8'))['looked_at']
+        self.assertFalse([name for name in looked_at if name.startswith('Thryv Australia')], 'checked, then added: not both')
+
     def test_publicrecords_takes_email_and_keeps_its_listing_removal_form(self):
         registry.MORE_LIST = self.more
         key = 'more-publicrecords-us'

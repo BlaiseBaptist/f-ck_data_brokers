@@ -2735,6 +2735,61 @@
     "brazil"
    ],
    "checked": "2026-12-15"
+  },
+  {
+   "name": "Conexum Pty Ltd",
+   "email": "consumeroptout@conexum.com.au",
+   "website": "https://conexum.com.au",
+   "rights_url": "https://conexum.com.au/privacy/",
+   "evidence": "https://conexum.com.au/data-rental-products/",
+   "only": [
+    "australia",
+    "new_zealand"
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "name": "Data Solutions Australia Pty Limited",
+   "email": "privacy@dsadata.com.au",
+   "website": "https://dsadata.com.au",
+   "rights_url": "https://dsadata.com.au/privacy/",
+   "evidence": "https://dsadata.com.au/privacy/",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "name": "iD4me Pty Ltd",
+   "website": "https://id4me.me/",
+   "rights_url": "https://admin.id4me.me/remove",
+   "evidence": "https://id4me.me/",
+   "only": [
+    "australia",
+    "new_zealand"
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "name": "Person Lookup",
+   "website": "https://personlookup.com.au",
+   "rights_url": "https://personlookup.com.au/removals",
+   "evidence": "https://personlookup.com.au/about",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "name": "Thryv Australia Pty Ltd (Thryv Data, formerly Sensis Data Solutions)",
+   "email": "ThryvPrivacy_au@thryv.com",
+   "website": "https://www.sensisdata.com.au/",
+   "rights_url": "https://www.thryv.com/privacy/",
+   "evidence": "https://corporate.thryv.com.au/pdfs/Privacy-Policy-Feb-2022.pdf",
+   "only": [
+    "australia"
+   ],
+   "checked": "2026-12-16"
   }
  ],
  "looked_at": {
@@ -2755,7 +2810,6 @@
   "PropTrack (REA Group)": "Read 2026-11-29. Its pages describe property data and valuations; nothing showed named consumer data being sold.",
   "illion": "Read 2026-11-29. Now part of Experian; its privacy pages redirect to Experian Australia, which is listed.",
   "Australia Post data services": "Read 2026-11-29. Its movers data is de-identified and aggregated.",
-  "Thryv Australia Pty Ltd (Thryv Data, formerly Sensis Data Solutions)": "Read 2026-11-29. Its pages describe a database of over 19 million consumer records, but the evidence page given returned not found and the privacy address could not be read on its own pages. Add it once both are confirmed.",
   "ABIS GmbH": "The directory lists no website for it, so there are no pages of its own to read.",
   "E2Ma GmbH": "The directory lists no website for it, so there are no pages of its own to read.",
   "Active Leads AB": "Read 2026-11-29. Its site sells consumer leads and telemarketing lists, but shows no privacy policy and no address for privacy requests.",
