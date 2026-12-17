@@ -77,8 +77,27 @@ class GmailTests(FdbCase):
         with mock.patch.dict(os.environ, {'FDB_GMAIL_ACCESS_TOKEN': 'fake'}), mock.patch.object(mailapi, 'request', side_effect=results) as api:
             self.assertEqual([r['kind'] for r in inbound.inbox(self.state)], ['done'])
         self.assertIn('pageToken=abc', api.call_args_list[3].args[1])
+        metadata = next(call.args[1] for call in api.call_args_list if 'format=metadata' in call.args[1])
+        self.assertIn('metadataHeaders=In-Reply-To&metadataHeaders=References', metadata)
         self.assertEqual([call.args[1] for call in api.call_args_list if 'format=raw' in call.args[1]], ['/gmail/v1/users/me/messages/two?format=raw'])
         self.assertTrue(all(len(call.args) == 3 for call in api.call_args_list))
+
+    def test_gmail_reads_a_reply_matched_by_its_thread_headers(self):
+        self.person()
+        mailsettings.save({'transport': 'gmail', 'client_id': 'desktop', 'email': 'avery@example.com'})
+        letter = tracker.prepare(self.state, 1)[0]
+        tracker.mark_sent(self.state, [letter['ref']])
+        letter['sent_ids'] = ['<sent@example.org>']
+        raw = ('From: Helpdesk <canned@example.com>\r\nSubject: Your request\r\nMessage-ID: <threaded@example.org>\r\n'
+               'In-Reply-To: <sent@example.org>\r\n\r\nWe have deleted your data.').encode()
+        head = {'internalDate': '1780000000000', 'payload': {'headers': [
+            {'name': 'From', 'value': 'Helpdesk <canned@example.com>'}, {'name': 'Subject', 'value': 'Your request'},
+            {'name': 'Message-ID', 'value': '<threaded@example.org>'}, {'name': 'In-Reply-To', 'value': '<sent@example.org>'}]}}
+        results = [{'emailAddress': 'avery@example.com'}, {'messages': [{'id': 'one'}]}, head, {'raw': gmail.encoded(raw)}]
+        with mock.patch.dict(os.environ, {'FDB_GMAIL_ACCESS_TOKEN': 'fake'}), mock.patch.object(mailapi, 'request', side_effect=results):
+            found = inbound.inbox(self.state)
+        self.assertEqual([(item['ref'], item['kind']) for item in found], [(letter['ref'], 'done')])
+        self.assertEqual(letter['state'], 'done')
 
     def test_client_secret_and_refresh_are_only_sent_to_google(self):
         with mock.patch.dict(os.environ, {'FDB_GMAIL_CLIENT_SECRET': 'fake'}), mock.patch.object(mailapi, 'request', return_value={}) as api:
@@ -168,6 +187,19 @@ class GraphTests(FdbCase):
         self.assertEqual([call.args[1] for call in api.call_args_list if '$value' in call.args[1]], ['/v1.0/me/messages/2/$value', '/v1.0/me/messages/3/$value'])
         with mock.patch.object(mailapi, 'request', side_effect=[{'mail': 'avery@example.com'}, first, second]):
             self.assertEqual(inbound.inbox(self.state), [])
+
+    def test_graph_reads_a_reply_matched_by_its_thread_headers(self):
+        letter = self.sent_request()
+        letter['sent_ids'] = ['<sent@example.org>']
+        head = {'from': {'emailAddress': {'address': 'helpdesk@example.com'}}, 'subject': 'Your request', 'id': 'one',
+                'internetMessageId': '<m1>', 'receivedDateTime': '2026-12-14T03:21:00Z',
+                'internetMessageHeaders': [{'name': 'References', 'value': '<older@example.org> <sent@example.org>'}]}
+        raw = ('From: Helpdesk <helpdesk@example.com>\r\nMessage-ID: <m1>\r\nSubject: Your request\r\n'
+               'References: <older@example.org> <sent@example.org>\r\n\r\nWe have deleted your data.').encode()
+        with mock.patch.object(mailapi, 'request', side_effect=[{'mail': 'avery@example.com'}, {'value': [head]}, raw]) as api:
+            results = inbound.inbox(self.state)
+        self.assertEqual([(item['ref'], item['kind']) for item in results], [(letter['ref'], 'done')])
+        self.assertIn('internetMessageHeaders', api.call_args_list[1].args[1])
 
     def test_pagination_cannot_redirect_the_bearer_token_and_mcp_cannot_initiate_sign_in(self):
         self.sent_request()
