@@ -69,7 +69,8 @@ CLOSED = ('done', 'no_record', 'refused', 'bounced')
 SISTER_DOMAINS = ({'gmail.com', 'googlemail.com'}, {'icloud.com', 'me.com', 'mac.com'})
 DAEMONS = ('mailer-daemon', 'postmaster')
 # Privacy-request platforms that write for many brokers from their own domain (Superset's notices name the broker only in
-# the display name). Mail from one counts only when it quotes the request's reference, which only that broker was sent.
+# the display name). Mail from one counts only when it quotes the request's reference or answers the ID its letter went
+# out with: both went to that broker only.
 # OneTrust, Forgetmenaut (fmnotify.com), DataGrail and datasubject.com often quote no reference, only the broker's name
 # ("On behalf of X", "A message from X"): such a notice is listed for you to read and changes nothing.
 PLATFORMS = ('trustsuperset.com', 'zendesk.com', 'atlassian.net', 'servicetitan.com', 'onetrust.com', 'fmnotify.com', 'datagrail.io', 'datasubject.com')
@@ -135,6 +136,16 @@ def thread_ids(value):
     return [clean for clean in (part.strip().strip('<>').strip().lower() for part in parts) if clean]
 
 
+def quoted_ids(message):
+    """The message IDs a mail answers, by its own In-Reply-To and References headers."""
+    return set(thread_ids(' '.join(str(value) for name in ('In-Reply-To', 'References') for value in message.get_all(name, ()))))
+
+
+def answers_letter(request, quoted):
+    """Whether those IDs include the one a letter of this request went out with."""
+    return any(clean in quoted for clean in (str(ident or '').strip().strip('<>').strip().lower() for ident in request.get('sent_ids') or ()) if clean)
+
+
 def fails_sender_checks(message):
     """Whether your mail provider found that a mail does not come from the domain it names. A provider writes what its
     checks found (SPF, DKIM, DMARC) at the top of each mail it takes in; only that top line is its own, a sender can add
@@ -192,8 +203,9 @@ def read_message(state, profile, sent, mine, seen, ref, how, raw, fallback=None)
     ident = (message['Message-ID'] or '').strip() or ('sha256:' + hashlib.sha256(stable.encode('utf-8') if stable.strip('\0') else raw).hexdigest())
     full = (raw.decode('utf-8', 'replace') + ' '.join(str(piece.get_content()) for piece in message.walk() if piece.get_content_maintype() == 'text')).lower()  # decoded, so no line break splits an address
     bounce = how == 'bounce' or sender.split('@')[0] in DAEMONS or any(piece.get_content_type() == 'message/delivery-status' for piece in message.walk())
+    quoted = quoted_ids(message)
     if ref is None:  # a bounce carries a copy of the letter's headers, and so its reference, in a part of its own
-        ref = next((r for r in re.findall(r'req-[0-9a-f]{8}', full) if r in sent), '')
+        ref = next((r for r in re.findall(r'req-[0-9a-f]{8}', full) if r in sent), '') or next((r for r, request in sent.items() if answers_letter(request, quoted)), '')
         if not ref and fallback:
             ref, how = fallback, 'domain'
     if ident in seen or yours(profile, mine, sender):
@@ -222,7 +234,10 @@ def read_message(state, profile, sent, mine, seen, ref, how, raw, fallback=None)
                 'meaning': 'This says your letter bounced, but it came from ' + (sender or 'an unknown address') + ', which is neither your own mail provider nor the broker, '
                            'and it does not carry the ID your letter went out with. Anyone can put "mailer-daemon" in front of their own domain, so I changed nothing. '
                            'If your letter really did not arrive, paste this with "reply".'}
-    if how == 'domain' and ref not in full and not (bounce and carries_sent_id(sent[ref], full)):
+    # A mail names the request by its reference, or by answering the ID its letter went out with. That is read here, off
+    # the mail as downloaded, so it counts the same however the mail was picked out of the mailbox.
+    threaded = answers_letter(sent[ref], quoted)
+    if how == 'domain' and ref not in full and not threaded and not (bounce and carries_sent_id(sent[ref], full)):
         return {'ref': ref, 'broker': broker['name'], 'kind': 'unconfirmed', 'reads_as': replies.classify(text), 'subject': addresses.printable(message['Subject'])[:200], 'answer': None,
                 'meaning': 'Mail came from ' + sender + ', the broker\'s own domain, but it does not name your request, so I changed nothing: it could be about something else, such as an account you hold with them. Read it yourself; if it answers your request, paste it with "reply".'}
     if forged and not bounce:
@@ -238,9 +253,11 @@ def read_message(state, profile, sent, mine, seen, ref, how, raw, fallback=None)
                 'meaning': 'Mail from ' + (sender or 'an unknown address') + ' looks like a delivery report, but it does not plainly say your letter could not be delivered, so I changed nothing. '
                            'Read it yourself; if it answers your request, paste it with "reply".'}
     # From the broker's own domain, or, where that domain is one anyone can sign up at, from the broker's own address only.
-    # A reply carrying the letter's Message-ID in In-Reply-To or References is theirs even from another domain: only that broker was sent that ID.
     home = addresses.email_domain(broker.get('email'))
-    theirs = sender == (broker.get('email') or '').lower() or home not in SHARED_MAIL and addresses.plain_domain(sender) == home or platform(sender) and ref in full or how == 'thread'
+    # Answering the letter's ID counts exactly as quoting the reference does, and no more: both show the writer has seen the
+    # letter, not which company is writing, since a letter that is passed on takes its ID along. So a platform that does
+    # either is read, and any other address is listed for you to read.
+    theirs = sender == (broker.get('email') or '').lower() or home not in SHARED_MAIL and addresses.plain_domain(sender) == home or platform(sender) and (ref in full or threaded)
     if bounce or addresses.plain_domain(sender) and theirs:
         return replies.read_reply(state, ref, text)
     return {'ref': ref, 'broker': broker['name'], 'kind': 'stranger', 'answer': None, 'meaning': 'A reply came from ' + (sender or 'an unknown address') + ', which is not the broker\'s own address, so I changed nothing. Read it yourself; if it is theirs, paste it with "reply".'}
@@ -299,13 +316,13 @@ def inbox(state, password=None, connect=None, missing=None, interactive=False):
     mail whose subject carries one of your references or whose In-Reply-To or References header quotes a letter's
     Message-ID, bounces, whose copy of your letter carries one, and mail from the domain of a broker with an open
     request, when no other open request shares that domain, since many brokers write back without the reference, and
-    mail from the few privacy-request platforms in PLATFORMS, which counts only when it quotes one of your references;
-    all of it from the day the letter went out. It asks the server once for the list and once for the headers it matches
-    on, and downloads only the messages it reads. A reply is acted on only when it quotes a letter's Message-ID in its
-    threading headers, or comes from the broker's own mail domain and names the request, or is a bounce that names the
-    address the letter goes to now and says the letter failed. Mail from the broker's domain that does not name the
-    request, such as a receipt from a company you are also a customer of, is listed for you to read and changes
-    nothing."""
+    mail from the few privacy-request platforms in PLATFORMS, which counts only when it quotes one of your references or
+    answers a letter's Message-ID; all of it from the day the letter went out. It asks the server once for the list and
+    once for the headers it matches on, and downloads only the messages it reads. A reply is acted on only when it comes
+    from the broker's own mail domain and names the request, by its reference or by answering the Message-ID its letter
+    went out with, or is a bounce that names the address the letter goes to now and says the letter failed. Mail from
+    the broker's domain that does not name the request, such as a receipt from a company you are also a customer of, and
+    mail from any other address that answers a letter's Message-ID, is listed for you to read and changes nothing."""
     profile, out, seen = person.need_profile(state), [], set(state.get('read', []))
     mine = {address.lower() for address in person.own_emails(profile)}
     sent = {ref: r for ref, r in state['requests'].items() if r['sent_at'] and r['state'] != 'draft'}
