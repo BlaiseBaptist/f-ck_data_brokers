@@ -232,7 +232,7 @@ class InboxTests(FdbCase):
         self.assertIn('somewhere-else.example', found[1]['meaning'])
         # It only looks: the folder is opened read-only, messages are peeked at, and only its own references are searched for.
         self.assertIn(('select', 'INBOX', True), calls)
-        self.assertEqual({call[1] for call in calls if call[0] == 'fetch'}, {'(INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM SUBJECT MESSAGE-ID)])', '(BODY.PEEK[])'})
+        self.assertEqual({call[1] for call in calls if call[0] == 'fetch'}, {'(INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM SUBJECT MESSAGE-ID IN-REPLY-TO REFERENCES)])', '(BODY.PEEK[])'})
         since = inbound.imap_day(request['sent_at'])
         self.assertEqual([call[1:] for call in calls if call[0] == 'search'], [('SINCE', since)], 'one search a look, for mail since the first letter; the matching is done here')
         self.assertNotIn(b'my own letter', b''.join(str(call).encode() for call in calls))
@@ -335,6 +335,27 @@ class InboxTests(FdbCase):
         self.assertEqual(len(fetched) - before, 1, 'nor downloaded twice, not even a bounce of an old address: only the header list is asked for again')
         self.assertNotIn(made['b-4']['state'], ('bounced', 'form'), 'the old bounce left the corrected letter alone')
         self.assertEqual(inbound.imap_day(clock.DAY), '01-Jan-1970', 'a server dates mail in its own timezone, so the search starts a day early')
+
+    def test_a_reply_that_carries_the_letters_id_in_its_thread_headers_is_read(self):
+        self.person('california')
+        made = tracker.prepare(self.state, 2)
+        tracker.mark_sent(self.state, [request['ref'] for request in made])
+        for request, ident in zip(made, ('<letter-one@example.org>', '<letter-two@example.org>')):
+            request['sent_ids'] = [ident]
+        first, second = made
+        box = {
+            b'1': self.raw_mail('Helpdesk <canned@example.com>', 'Your privacy request', 'Your information has been deleted.', '<reply-one@example.com>',
+                                headers={'In-Reply-To': first['sent_ids'][0]}),
+            b'2': self.raw_mail('privacy@elsewhere.example.net', 'Re: privacy request', 'Your information has been deleted.', '<reply-two@example.com>',
+                                headers={'References': '<older@elsewhere.example.net> ' + second['sent_ids'][0]}),
+            b'3': self.raw_mail('helper@stranger.example.net', 'Your privacy request', 'Your information has been deleted.', '<other-thread@example.com>',
+                                headers={'In-Reply-To': '<not-our-letter@example.net>'}),
+        }
+        Mailbox, _ = self.imap_server({'all': box})
+        os.environ['FDB_IMAP_HOST'] = 'imap.example.com'
+        found = inbound.inbox(self.state, 'app-password-for-test', Mailbox)
+        self.assertEqual([(item['ref'], item['kind']) for item in found], [(first['ref'], 'done'), (second['ref'], 'done')])
+        self.assertEqual((first['state'], second['state']), ('done', 'done'))
 
     def test_inbox_reads_multiple_headerless_messages_without_blocking_or_repeating(self):
         request = self.sent_request('california')

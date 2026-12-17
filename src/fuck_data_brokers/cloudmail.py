@@ -64,7 +64,7 @@ class Graph:
     @mailapi.message_list
     def messages(self, since):
         date = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(max(0, since)))
-        path = self.inbox + '?' + urlencode({'$select': 'id,subject,from,internetMessageId,receivedDateTime',
+        path = self.inbox + '?' + urlencode({'$select': 'id,subject,from,internetMessageId,internetMessageHeaders,receivedDateTime',
                                              '$filter': 'receivedDateTime ge ' + date, '$top': 100}, quote_via=quote)
         visited = set()
         while path:
@@ -81,8 +81,10 @@ class Graph:
                 if date.tzinfo is None:
                     raise ValueError()
                 arrived = date.timestamp()
+                thread = ' '.join(str(header.get('value') or '') for header in item.get('internetMessageHeaders') or ()
+                                  if isinstance(header, dict) and str(header.get('name') or '').lower() in ('in-reply-to', 'references'))
                 url = '/v1.0/me/messages/' + mailapi.message_id(item['id']) + '/$value'
-                yield (sender, item.get('subject'), item.get('internetMessageId'), arrived,
+                yield (sender, item.get('subject'), item.get('internetMessageId'), arrived, thread,
                        lambda url=url: mailapi.request(self.host, url, self.headers, raw=True, limit=16 * 1024 * 1024))
             link = page.get('@odata.nextLink')
             if not link:

@@ -112,6 +112,13 @@ def carries_sent_id(request, full):
     return any(ident.strip('<> ').lower() in full for ident in request.get('sent_ids') or () if ident.strip('<> '))
 
 
+def thread_ids(value):
+    """The message IDs in In-Reply-To or References, lowercased and without the angle brackets."""
+    text = str(value or '')
+    parts = re.findall(r'<([^<>]+)>', text) or text.split()
+    return [clean for clean in (part.strip().strip('<>').strip().lower() for part in parts) if clean]
+
+
 def fails_sender_checks(message):
     """Whether your mail provider found that a mail does not come from the domain it names. A provider writes what its
     checks found (SPF, DKIM, DMARC) at the top of each mail it takes in; only that top line is its own, a sender can add
@@ -209,8 +216,9 @@ def read_message(state, profile, sent, mine, seen, ref, how, raw, fallback=None)
                 'meaning': 'Mail from ' + (sender or 'an unknown address') + ' looks like a delivery report, but it does not plainly say your letter could not be delivered, so I changed nothing. '
                            'Read it yourself; if it answers your request, paste it with "reply".'}
     # From the broker's own domain, or, where that domain is one anyone can sign up at, from the broker's own address only.
+    # A reply carrying the letter's Message-ID in In-Reply-To or References is theirs even from another domain: only that broker was sent that ID.
     home = addresses.email_domain(broker.get('email'))
-    theirs = sender == (broker.get('email') or '').lower() or home not in SHARED_MAIL and addresses.plain_domain(sender) == home or platform(sender) and ref in full
+    theirs = sender == (broker.get('email') or '').lower() or home not in SHARED_MAIL and addresses.plain_domain(sender) == home or platform(sender) and ref in full or how == 'thread'
     if bounce or addresses.plain_domain(sender) and theirs:
         return replies.read_reply(state, ref, text)
     return {'ref': ref, 'broker': broker['name'], 'kind': 'stranger', 'answer': None, 'meaning': 'A reply came from ' + (sender or 'an unknown address') + ', which is not the broker\'s own address, so I changed nothing. Read it yourself; if it is theirs, paste it with "reply".'}
@@ -250,30 +258,40 @@ def imap_folder(name):
 def inbox(state, password=None, connect=None, missing=None, interactive=False):
     """Read the brokers' replies straight from your own mailbox, the way a mail app does: this computer to your
     provider, nobody in between. It only looks, it changes nothing there, and it asks only for mail about your requests:
-    mail whose subject carries one of your references, bounces, whose copy of your letter carries one, and mail from the
-    domain of a broker with an open request, when no other open request shares that domain, since many brokers write
-    back without the reference, and mail from the few privacy-request platforms in PLATFORMS, which counts only when it
-    quotes one of your references; all of it from the day the letter went out. It asks the server once for the list and
-    once for the senders and subjects, and downloads only the messages it reads. A reply is acted on only when it comes from the broker's
-    own mail domain and names the request, or is a bounce that names the address the letter goes to now and says the
-    letter failed. Mail from the broker's domain that does not name the request, such as a receipt from a company you
-    are also a customer of, is listed for you to read and changes nothing."""
+    mail whose subject carries one of your references or whose In-Reply-To or References header quotes a letter's
+    Message-ID, bounces, whose copy of your letter carries one, and mail from the domain of a broker with an open
+    request, when no other open request shares that domain, since many brokers write back without the reference, and
+    mail from the few privacy-request platforms in PLATFORMS, which counts only when it quotes one of your references;
+    all of it from the day the letter went out. It asks the server once for the list and once for the headers it matches
+    on, and downloads only the messages it reads. A reply is acted on only when it quotes a letter's Message-ID in its
+    threading headers, or comes from the broker's own mail domain and names the request, or is a bounce that names the
+    address the letter goes to now and says the letter failed. Mail from the broker's domain that does not name the
+    request, such as a receipt from a company you are also a customer of, is listed for you to read and changes
+    nothing."""
     profile, out, seen = person.need_profile(state), [], set(state.get('read', []))
     mine = {address.lower() for address in person.own_emails(profile)}
     sent = {ref: r for ref, r in state['requests'].items() if r['sent_at'] and r['state'] != 'draft'}
     domains = {}
+    by_message_id = {}
     for ref, request in sent.items():
         domain = addresses.email_domain(state['brokers'][request['broker']].get('email'))
         if domain and request['state'] not in CLOSED and domain not in SHARED_MAIL | {a.split('@')[-1] for a in mine}:
             domains.setdefault(domain, []).append(ref)
+        for ident in request.get('sent_ids') or ():
+            clean = str(ident or '').strip().strip('<>').strip().lower()
+            if clean:
+                by_message_id.setdefault(clean, ref)
 
-    def match_header(sender, subject, ident, arrived):
+    def match_header(sender, subject, ident, arrived, thread=''):
         sender = addresses.sender(sender)
         if (ident or '').strip() in seen or yours(profile, mine, sender):
             return None
         ref = next((r for r in re.findall(r'req-[0-9a-f]{8}', str(subject).lower()) if r in sent), None)
         if ref:
             return ref, 'subject', None
+        ref = next((by_message_id[key] for key in thread_ids(thread) if key in by_message_id), None)
+        if ref:
+            return ref, 'thread', None
         refs = [r for r in domains.get(addresses.plain_domain(sender), []) if not arrived or arrived >= sent[r]['sent_at'] - clock.DAY]
         if sender.split('@')[0] in DAEMONS:
             return None, 'bounce', refs[0] if len(refs) == 1 else None
@@ -299,8 +317,8 @@ def inbox(state, password=None, connect=None, missing=None, interactive=False):
         if settings.get('transport') in cloudmail.PROVIDERS:
             if sent:
                 client = cloudmail.connect(settings, interactive)
-                for sender, subject, ident, arrived, download in client.messages(first - clock.DAY):
-                    pick = match_header(sender, subject, ident, arrived)
+                for sender, subject, ident, arrived, thread, download in client.messages(first - clock.DAY):
+                    pick = match_header(sender, subject, ident, arrived, thread)
                     if pick:
                         consume(pick, download())
             return out
@@ -322,12 +340,13 @@ def inbox(state, password=None, connect=None, missing=None, interactive=False):
                 numbers = (found_ids[0] or b'').split() if status == 'OK' and found_ids else []
                 wanted = []
                 for start in range(0, len(numbers), 500):
-                    for item in box.fetch(b','.join(numbers[start:start + 500]), '(INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM SUBJECT MESSAGE-ID)])')[1]:
+                    for item in box.fetch(b','.join(numbers[start:start + 500]), '(INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM SUBJECT MESSAGE-ID IN-REPLY-TO REFERENCES)])')[1]:
                         if not isinstance(item, tuple):  # a server may slip another message's flag change in
                             continue
                         try:  # header lines no parser takes are passed over, and the rest still looked at
                             head, arrived = email.message_from_bytes(item[1], policy=email.policy.default), imaplib.Internaldate2tuple(item[0])
-                            pick = match_header(head['From'], head['Subject'], head['Message-ID'], time.mktime(arrived) if arrived else None)
+                            thread = ' '.join(str(value) for name in ('In-Reply-To', 'References') for value in head.get_all(name, ()))
+                            pick = match_header(head['From'], head['Subject'], head['Message-ID'], time.mktime(arrived) if arrived else None, thread)
                         except Exception:
                             continue
                         if pick:
