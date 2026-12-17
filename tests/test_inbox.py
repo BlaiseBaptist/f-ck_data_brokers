@@ -250,6 +250,16 @@ class InboxTests(FdbCase):
             os.environ['FDB_IMAP_FOLDERS'] = 'INBOX'
             inbound.inbox(self.state, 'app-password-for-test', Mailbox)
             self.assertEqual(selected[2:], ['INBOX'], 'named folders are read as named')
+            # A junk folder the server lists and then will not open is passed over: nobody typed its name, so it is
+            # not reported as a mistake in FDB_IMAP_FOLDERS.
+            os.environ.pop('FDB_IMAP_FOLDERS', None)
+            del folders['"[Gmail]/Spam"']
+            missing = []
+            self.assertEqual(inbound.inbox(self.state, 'app-password-for-test', Mailbox, missing=missing), [])
+            self.assertEqual((selected[3:], missing), (['INBOX', '"[Gmail]/Spam"'], []))
+            os.environ['FDB_IMAP_FOLDERS'] = 'INBOX,Typo'
+            inbound.inbox(self.state, 'app-password-for-test', Mailbox, missing=missing)
+            self.assertEqual(missing, ['Typo'], 'a name the person typed still is')
 
     def test_a_broker_whose_own_address_is_on_a_platform_still_shows_mail_without_the_reference(self):
         # FamilyTreeNow's address is on its own Zendesk subdomain: its domain is matched first, as before platforms were read.

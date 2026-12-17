@@ -242,8 +242,9 @@ MISSING_FOLDERS = 'Not read, because your mailbox has no folder by this name (ch
 
 
 def mail_folders():
-    """The folders to read, from FDB_IMAP_FOLDERS (comma separated), INBOX when it is not set. A mail rule can file
-    the brokers' replies into a folder of their own, where a look at INBOX alone never finds them."""
+    """The folders to read, from FDB_IMAP_FOLDERS (comma separated), INBOX when it is not set (the junk folder is then
+    read after it, see junk_folders). A mail rule can file the brokers' replies into a folder of their own, where a look
+    at INBOX alone never finds them."""
     return [name.strip() for name in os.environ.get('FDB_IMAP_FOLDERS', 'INBOX').split(',') if name.strip()]
 
 
@@ -348,11 +349,11 @@ def inbox(state, password=None, connect=None, missing=None, interactive=False):
             box.login(options['user'], password)
             folders = [(name, imap_folder(name)) for name in mail_folders()]
             if 'FDB_IMAP_FOLDERS' not in os.environ:
-                folders += [(wire, wire) for wire in junk_folders(box)]  # already as IMAP takes it
+                folders += [('', wire) for wire in junk_folders(box)]  # already as IMAP takes it; nobody typed its name
             for folder, wire in folders:
                 # A folder the server does not have answers NO and is passed over.
                 if box.select(wire, readonly=True)[0] != 'OK':
-                    if missing is not None:  # a typo in FDB_IMAP_FOLDERS would otherwise read nothing without a word
+                    if missing is not None and folder:  # a typo in FDB_IMAP_FOLDERS would otherwise read nothing without a word
                         missing.append(folder)
                     continue
                 # One search for everything since the first letter went out, and three header lines of each; the matching is
