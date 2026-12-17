@@ -142,7 +142,7 @@ python fuck_data_brokers.py auto
 
 It refreshes the broker list, writes the next 20 letters, writes reminders for brokers that are late, and rebuilds your send page. Run it as often as you like; it never writes to the same broker twice. Add `--send` and it also sends, using a saved mail credential or the app password in the `FDB_SMTP_PASS` environment variable.
 
-The first time you write or send letters yourself, the tool says plainly that some companies may not hold you yet and that the letter gives them your name and email, then asks once whether to go ahead. It remembers your answer. A scheduled `auto --send` never waits for that answer: it follows what you saved, and holds new first letters until you have answered.
+The first time you write or send letters yourself, the tool says plainly that some companies may not hold you yet and that the letter gives them your name and email, then asks once whether to go ahead. It remembers a yes. A scheduled `auto --send` never waits for that answer: it follows what you saved, and holds new first letters until you have answered.
 
 Run it once a week and the whole list is covered in a few months without you thinking about it. On Linux or macOS, add a line to your crontab. On Windows, create a weekly task in Task Scheduler that runs the same command.
 
@@ -352,7 +352,7 @@ A deletion request has to say who you are, or the broker cannot find you. Some o
 
 - **What a letter includes:** your name and email address, plus any other emails and location details you supplied. You can leave the locality, region and country or territory blank. No street address, no birthday, no phone number, no ID.
 - **Every letter tells the broker** not to use those details for anything except the request.
-- **You choose who gets a letter.** Look before you write, write to some, leave others out. The first time you write letters yourself, the tool asks whether to write to companies that may not hold you yet. Answer once and it remembers:
+- **You choose who gets a letter.** Look before you write, write to some, leave others out:
 
 ```
 python fuck_data_brokers.py find "people"

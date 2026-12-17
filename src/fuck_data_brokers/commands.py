@@ -268,14 +268,18 @@ def mail_password(profile, protocol):
 def do_send(state, limit=20):
     profile = person.need_profile(state)
     queue = tracker.send_queue(state, limit)
-    allow_new, declined_new = True, False
-    if queue and tracker.needs_letters_warning(state) and any(item['label'] == 'request' for item in queue):
+    allow_new = not tracker.needs_letters_warning(state)
+    declined_new, held_new = False, False
+    if queue and not allow_new and any(item['label'] == 'request' for item in queue):
         print('\n' + tracker.LETTERS_WARNING)
-        allow_new = prompts.ask('Write to them anyway? (y/N)').strip().lower() in ('y', 'yes')
-        if allow_new:
-            tracker.accept_letters_warning(state)
+        if prompts.can_ask():
+            allow_new = prompts.ask('Write to them anyway? (y/N)').strip().lower() in ('y', 'yes')
+            if allow_new:
+                tracker.accept_letters_warning(state)
+            else:
+                declined_new = True
         else:
-            declined_new = True
+            held_new = True
     if not queue or (not allow_new and not any(item['label'] != 'request' for item in queue)):
         done = []
     elif mailsettings.load(profile).get('transport') in cloudmail.PROVIDERS:
@@ -293,11 +297,15 @@ def do_send(state, limit=20):
         print('Sent: ' + ', '.join(done) + '\nThe clock is running. They hate that.')
     elif declined_new:
         print('\nNothing was sent. Look the companies up with "find", skip any you do not want, then run "send" or "letters" again.')
+    elif held_new:
+        print('\nNew first letters were not sent: nobody was there to answer. Run "send" at a terminal once to answer; follow-ups are sent without it.')
     else:
         print('No email to send with this limit.' if limit <= 0 else 'No email is waiting for automatic sending.')
         forms_hint(state)
     if declined_new and done:
         print('\nNew letters were not sent. Run "send" again when you are ready to write to companies that may not hold you yet.')
+    if held_new and done:
+        print('\nNew first letters were not sent: nobody was there to answer. Run "send" at a terminal once to answer; follow-ups still went.')
     held = tracker.held(state)
     if held:
         print('\nNot sent: ' + ', '.join(sorted(set(held.values()))) + '. ' + tracker.HELD + '\n  ' + pages.write_send_page(state))

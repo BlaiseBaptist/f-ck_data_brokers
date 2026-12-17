@@ -10,8 +10,9 @@ LETTERS_WARNING = 'Some of these companies may not have you yet. This letter giv
 
 
 def needs_letters_warning(state):
-    """True until the person has answered the warning before the first batch of letters."""
-    return not state.get('letters_warning_accepted')
+    """True until the person has answered the warning before the first batch of letters. Someone who sent a letter
+    before the warning existed has already made that choice, so they are not asked again."""
+    return not state.get('letters_warning_accepted') and not any(request.get('sent_at') for request in state.get('requests', {}).values())
 
 
 def accept_letters_warning(state):
@@ -357,7 +358,7 @@ def routine(state, limit=20, send=False, read=False):
         done['notes'].append('The broker list was not refreshed: ' + (str(problem) or type(problem).__name__)[:120])
     done['letters_written'] = len(prepare(state, limit))
     if done['letters_written'] and needs_letters_warning(state):
-        done['notes'].append(LETTERS_WARNING + ' Run "letters" once to answer; a scheduled run goes by that answer.')
+        done['notes'].append(LETTERS_WARNING + ' Run "send" once to answer; a scheduled run goes by that answer.')
     prepare_forms(state, limit)
     if read:
         try:
@@ -384,7 +385,7 @@ def routine(state, limit=20, send=False, read=False):
             done['sent'] = send_all(state, limit_now, first_letters=allow_new)  # letters already waiting go out whatever today's limit for new ones
             done['waiting_to_send'] = len(records.unsent(state))
             if not allow_new and waiting_new:
-                done['notes'].append('New letters were not sent: run "letters" once and answer the warning about companies that may not hold you yet.')
+                done['notes'].append('New letters were not sent: run "send" once and answer the warning about companies that may not hold you yet.')
     return done
 
 
