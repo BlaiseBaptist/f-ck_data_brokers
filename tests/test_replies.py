@@ -355,6 +355,19 @@ class ReplyTests(FdbCase):
                      'Please provide additional information.', 'Please send further details.'):
             self.assertEqual(replies.classify(text), 'wants_details', text)
 
+    def test_shared_reply_examples_do_not_close_a_request_without_an_outcome(self):
+        for text in ('To be removed from our commercial dataset, please visit our site.',
+                     'Visit our privacy choices portal.'):
+            self.assertEqual(replies.classify(text), 'use_form')
+        for text in ('Just confirming that we got your request.',
+                     'Your requests will be reviewed and processed separately.',
+                     'We received your letter. You can also visit our privacy choices portal to track its status.'):
+            self.assertEqual(replies.classify(text), 'received')
+        for text in ('Incorporated first two already.', 'We have added the email addresses you provided to a privacy list.',
+                     'Our records cover properties in the United States only.', 'We will promptly fulfill your request.'):
+            self.assertNotIn(replies.classify(text), ('done', 'no_record', 'suppressed', 'refused'))
+        self.assertEqual(replies.classify('Just confirming that we got your request. Please send a copy of your photo ID.'), 'wants_id')
+
     def test_form_redirects_in_the_passive_are_read(self):
         # The examples reported in #199 and contributed in #224 can follow a receipt.
         redirects = ('Catalist only accepts requests submitted via our Privacy Request Form .',
