@@ -783,18 +783,6 @@
    "checked": "2026-12-02"
   },
   {
-   "name": "QUADRESS GmbH",
-   "email": "datenschutz@quadress.de",
-   "website": "https://www.quadress.de",
-   "rights_url": "https://www.quadress.de/daten-sperren.html",
-   "evidence": "https://www.quadress.de/leistungen/daten/zielgruppendaten.html",
-   "only": [
-    "eu",
-    "spain"
-   ],
-   "checked": "2026-12-02"
-  },
-  {
    "name": "Ramper Desenvolvimento de Software Ltda",
    "email": "privacidade@ramper.com.br",
    "website": "https://www.ramper.com.br",
@@ -4477,6 +4465,11 @@
    "name": "Reworld Media (Unify Group)",
    "checked": "2026-12-16",
    "why": "Reworld Media's data protection desk wrote on 2026-12-16 that it is not a data broker, that the people named are not necessarily its contacts and that it cannot provide or verify their contact information. It asked to be taken off the list and sent no more of these requests."
+  },
+  "more-quadress": {
+   "name": "QUADRESS GmbH",
+   "checked": "2026-12-18",
+   "why": "QUADRESS's managing director wrote on 2026-12-18 that it has no consumer (B2C) database and holds none of the data named in these requests. He asked that requests to its data protection address stop."
   }
  }
 }
