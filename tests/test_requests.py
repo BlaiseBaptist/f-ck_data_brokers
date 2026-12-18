@@ -15,6 +15,13 @@ from .support import FdbCase
 
 
 class RequestTests(FdbCase):
+    def test_mcp_form_instructions_allow_authorized_submission_but_keep_safeguards(self):
+        description = next(tool[1] for tool in mcp_server.TOOLS if tool[0] == 'fdb_forms')
+        self.assertIn("person's explicit authorization", description)
+        self.assertIn('person completes any CAPTCHA', description)
+        self.assertIn('Never upload an identity document', description)
+        self.assertIn('Only after confirmed submission', description)
+
     def test_letters_are_written_once_per_broker_and_respect_the_limit(self):
         self.person()
         self.assertEqual(len(tracker.prepare(self.state, 5)), 5)
@@ -71,7 +78,8 @@ class RequestTests(FdbCase):
         self.assertIn('data-copy="Sampleville">Copy locality', page)
         self.assertIn('data-copy="CA">Copy region', page)
         self.assertIn('data-copy="USA">Copy country or territory', page)
-        self.assertIn('do their CAPTCHA', page)
+        self.assertIn('Complete any CAPTCHA yourself', page)
+        self.assertIn('explicitly authorize your AI to submit', page)
         self.assertEqual(tracker.mark_sent(self.state, [request['ref']]), [request['ref']])
         self.assertEqual(self.state['requests'][request['ref']]['state'], 'sent')
         # A form address that is not a plain web address is never offered.
