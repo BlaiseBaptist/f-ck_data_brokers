@@ -29,6 +29,8 @@ FORM_REDIRECT = (
     r'(?:(?:self[- ]service |privacy )?(?:portal|request form)|self[- ]service options? on (?:our|the) website)\b'
     r'|\b(?:fastest|quickest|easiest) way to have your (?:privacy )?request processed is (?:through|via) '
     r'(?:our|the) (?:self[- ]service |privacy )?portal\b'
+    r'|(?:^|(?<=[.!?] ))to be removed from our commercial dataset,? please visit\b'
+    r'|^(?:please )?visit our privacy choices portal[.!]?$'
 )
 
 # What a broker's reply usually means. Checked in this order; the first match wins.
@@ -90,6 +92,8 @@ REPLY_RULES = [
     ('use_form', FORM_REDIRECT),
     ('refused', r'\b(?:unable to (?:process|verify|honou?r|complete|fulfil)|cannot (?:process|verify|honou?r|complete|fulfil)|can\'?t (?:process|verify)|(?:is|has been|are) (?:denied|declined|rejected)|we (?:deny|decline)|not (?:subject to|covered by|applicable)|does not apply|exempt|(?:only|solely) (?:to|for) residents|will not be (?:taking action|acting) on)\b|\b(?:have|has) not (?:been )?(?:deleted|removed|erased|processed)\b|\bcannot be (?:deleted|removed|erased|processed|completed|honou?red)\b'),
     ('suppressed', SUPPRESSION),
+    ('received', r'^(?:just )?confirming that we got your (?:privacy |deletion )?request\b'
+                 r'|\byour (?:privacy |deletion )?requests? will be reviewed and processed separately\b'),
     ('received', r'\b(?:received|receipt of|acknowledge|thank you for (?:contacting|your)|ticket|case (?:number|id)|(?:will|\'ll) (?:respond|review|process|get back|delete|remove|erase)|will be (?:deleted|removed|erased|suppressed|processed|completed)|(?:aim|try|strive) to (?:respond|reply|get back)|request has been (?:successfully )?(?:submitted|logged|created))\b'
                  r'|\b(?:not (?:been )?(?:completed|processed|finished) yet|(?:stays?|remains?) open|on file|in progress|pending|under review|being (?:processed|reviewed)|will (?:email|contact|notify|update|reach out to) you|will be in touch)\b'),
     # Checked last, so each reads only a reply nothing above could: a receipt, a demand or a refusal beside it still wins.

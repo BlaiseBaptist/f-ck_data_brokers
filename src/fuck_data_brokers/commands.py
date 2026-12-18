@@ -639,7 +639,8 @@ def do_checkform(state, ref, url=''):
     print('\n' + found['broker'] + ': ' + found['url'] + '\n' + found['meaning'])
     for field in found['fields']:
         if field['required'] != 'no' or field['asks'] not in ('', *formcheck.LETTER_GIVES):
-            print('  ' + {'yes': 'required ', 'sometimes': 'sometimes', 'no': 'optional '}[field['required']] + '  ' + field['label'] + ('  (' + field['asks'] + ')' if field['asks'] else ''))
+            mark = {'yes': 'marked required', 'sometimes': 'conditional', 'no': 'not marked required'}[field['required']]
+            print('  ' + mark.ljust(19) + '  ' + field['label'] + ('  (' + field['asks'] + ')' if field['asks'] else ''))
 
 
 def do_auto(state, limit, send, read):
