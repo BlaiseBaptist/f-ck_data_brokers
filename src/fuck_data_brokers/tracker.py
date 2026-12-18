@@ -103,7 +103,7 @@ def redraft(state):
 
 def prepare_forms(state, limit=10, match=''):
     """For brokers with no email address: the form you fill in yourself, with everything ready to paste.
-    With explicit authorization, an assistant may do the CAPTCHA normally and submit while you watch. Nothing is bypassed; this function submits nothing."""
+    With explicit authorization, an assistant may do the CAPTCHA normally and submit. Nothing is bypassed; this function submits nothing."""
     return prepare(state, limit, match, forms=True)
 
 

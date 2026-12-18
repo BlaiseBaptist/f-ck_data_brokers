@@ -24,6 +24,13 @@ class RequestTests(FdbCase):
         self.assertIn('Do not bypass access controls', description)
         self.assertIn('Never upload an identity document', description)
         self.assertIn('Only after confirmed submission', description)
+        self.assertIn('without requiring them to watch', description)
+        self.assertIn('do not invent details or make false declarations', description)
+        for name in ('fdb_read_reply', 'fdb_check_inbox'):
+            reply_description = next(tool['description'] for tool in tools if tool['name'] == name)
+            self.assertIn('independently verifying', reply_description)
+        instructions = mcp_server.mcp_reply({'jsonrpc': '2.0', 'id': 2, 'method': 'initialize'})['result']['instructions']
+        self.assertIn('independently verifying', instructions)
 
     def test_letters_are_written_once_per_broker_and_respect_the_limit(self):
         self.person()
@@ -81,7 +88,7 @@ class RequestTests(FdbCase):
         self.assertIn('data-copy="Sampleville">Copy locality', page)
         self.assertIn('data-copy="CA">Copy region', page)
         self.assertIn('data-copy="USA">Copy country or territory', page)
-        self.assertIn('explicitly authorize your AI to do both through the normal interface while you watch', page)
+        self.assertIn('explicitly authorize your AI to do both through the normal interface', page)
         self.assertIn('submit the request yourself', page)
         self.assertEqual(tracker.mark_sent(self.state, [request['ref']]), [request['ref']])
         self.assertEqual(self.state['requests'][request['ref']]['state'], 'sent')

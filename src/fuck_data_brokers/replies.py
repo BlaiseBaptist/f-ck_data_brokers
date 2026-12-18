@@ -114,7 +114,7 @@ MEANING = {
     'suppressed': 'They report a successful opt-out or suppression. They may still hold your data. Deletion is unconfirmed.',
     'done': 'They say it is done. A broker saying so is a claim, not proof, but it is the answer you wanted.',
     'no_record': 'They say they hold nothing on you. Fine. One down.',
-    'click_link': 'They want you to click a link to confirm. This tool never clicks links for you. Look at where the link goes: if it is on the broker\'s own website, click it yourself. If it goes anywhere else, ignore it. Decide soon: these links expire, some within the hour, and a request nobody confirms is usually cancelled.',
+    'click_link': 'They want you to click a link to confirm. This tool never clicks links itself. You or your authorized assistant can use the link after independently verifying it leads to the broker\'s legitimate confirmation page; otherwise leave it alone. Decide soon: these links expire, some within the hour, and a request nobody confirms is usually cancelled.',
     'wants_id': 'They want your ID. A company that sells personal data wants more personal data. No.',
     'use_form': 'They want you to use their web form. You already asked in writing; they just prefer a form with a CAPTCHA.',
     'wants_details': 'They want more details about you before they will delete the details they have about you.',
