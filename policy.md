@@ -90,7 +90,7 @@ Do not use the project, or anything in this repository, to:
 
 - pretend to be someone else, or send details that are not true;
 - harass, threaten, flood or spam any person or company, or overload their systems;
-- bypass a CAPTCHA, an identity check or any other access control; an assistant may try to complete a CAPTCHA through its normal interface while the person watches;
+- bypass a CAPTCHA, an identity check or any other access control; with the person's explicit authorization, an assistant may complete a CAPTCHA through its normal interface and submit the form while the person watches;
 - collect, publish or share another person's personal information without their consent;
 - break any law, any of GitHub's terms, or anyone else's rights.
 

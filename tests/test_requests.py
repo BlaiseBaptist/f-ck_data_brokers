@@ -15,12 +15,15 @@ from .support import FdbCase
 
 
 class RequestTests(FdbCase):
-    def test_form_tool_instructs_assistants_to_try_captchas_normally(self):
+    def test_form_tool_lets_authorized_assistants_do_captcha_and_submit(self):
         tools = mcp_server.mcp_reply({'jsonrpc': '2.0', 'id': 1, 'method': 'tools/list'})['result']['tools']
         description = next(tool['description'] for tool in tools if tool['name'] == 'fdb_forms')
-        self.assertIn('try to complete any CAPTCHA through its normal interface', description)
-        self.assertIn('if unable, ask the person', description)
-        self.assertIn('The person submits', description)
+        self.assertIn("person\'s explicit authorization", description)
+        self.assertIn('try to complete any CAPTCHA through its normal interface and submit the request', description)
+        self.assertIn('ask the person to complete it', description)
+        self.assertIn('Do not bypass access controls', description)
+        self.assertIn('Never upload an identity document', description)
+        self.assertIn('Only after confirmed submission', description)
 
     def test_letters_are_written_once_per_broker_and_respect_the_limit(self):
         self.person()
@@ -78,8 +81,8 @@ class RequestTests(FdbCase):
         self.assertIn('data-copy="Sampleville">Copy locality', page)
         self.assertIn('data-copy="CA">Copy region', page)
         self.assertIn('data-copy="USA">Copy country or territory', page)
-        self.assertIn('try the CAPTCHA through its normal interface while you watch', page)
-        self.assertIn('Submit the request yourself', page)
+        self.assertIn('explicitly authorize your AI to do both through the normal interface while you watch', page)
+        self.assertIn('submit the request yourself', page)
         self.assertEqual(tracker.mark_sent(self.state, [request['ref']]), [request['ref']])
         self.assertEqual(self.state['requests'][request['ref']]['state'], 'sent')
         # A form address that is not a plain web address is never offered.

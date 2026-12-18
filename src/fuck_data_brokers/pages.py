@@ -116,7 +116,7 @@ def write_forms_page(state):
                      + location_buttons + '<button data-copy="' + e(request['body']) + '">Copy request text</button></p>'
                      '<pre>' + e(request['body']) + '</pre></section>')
     return write_page('forms.html', 'Forms to fill in', ('broker that hides' if len(cards) == 1 else 'brokers that hide') + ' behind a form', 'First confirm the page takes privacy requests. Avoid signup and trial forms. Check each step before entering personal details. '
-                      'Choose "delete" and "do not sell or share" where offered. Give them only what is on this page. An assistant may try the CAPTCHA through its normal interface while you watch; if it cannot, you can complete it. Submit the request yourself. '
+                      'Choose "delete" and "do not sell or share" where offered. Give them only what is on this page. Do the CAPTCHA and submit the request yourself, or explicitly authorize your AI to do both through the normal interface while you watch; if it cannot do the CAPTCHA, you can. '
                       'If a form demands a photo of your ID, close the tab '
                       'and run <code>noid</code> with that reference: the request carries on without the form. '
                       'For a broken form or verification link, run <code>formproblem REF broken</code>. To decline other required personal details, run '
