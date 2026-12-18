@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from contextlib import suppress
 
 from . import commands, errors, mcp_server, menu, prompts, registry, replies, roster, simplelogin, storage, tracker
 
@@ -64,10 +65,12 @@ def run_cli(argv=None):
             command.add_argument(flag, **options)
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):  # a console that cannot print a broker's fancy apostrophe must not crash the tool
-        try:
-            stream.reconfigure(errors='replace')
-        except (AttributeError, ValueError):
-            pass
+        reconfigure = getattr(stream, 'reconfigure', None)
+        if reconfigure is None:  # redirected streams such as StringIO
+            continue
+        # Some wrappers have fixed settings. Keep their encoding and leave MCP output clean.
+        with suppress(ValueError):
+            reconfigure(errors='replace')
     if args.command in (None, 'mcp', 'update-list'):
         return menu.menu() if not args.command else mcp_server.mcp_serve() if args.command == 'mcp' else commands.do_update_list(args)
     if args.command in ('update', 'password'):  # touch no state

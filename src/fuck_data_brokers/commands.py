@@ -446,7 +446,7 @@ def do_update(state=None):
             if not re.fullmatch(r'[0-9A-Za-z.+!-]{1,60}', latest):
                 raise ValueError('its answer was not a version number')
     except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException) as problem:
-        raise errors.Oops('Could not ask PyPI for the newest version (' + str(problem) + '). Nothing was changed.')
+        raise errors.Oops('Could not ask PyPI for the newest version (' + str(problem) + '). Nothing was changed.') from problem
     if not newer(VERSION, latest):
         print('This is version ' + VERSION + ', the newest on PyPI.')
         return
