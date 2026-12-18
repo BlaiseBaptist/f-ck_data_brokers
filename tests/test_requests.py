@@ -15,6 +15,13 @@ from .support import FdbCase
 
 
 class RequestTests(FdbCase):
+    def test_form_tool_instructs_assistants_to_try_captchas_normally(self):
+        tools = mcp_server.mcp_reply({'jsonrpc': '2.0', 'id': 1, 'method': 'tools/list'})['result']['tools']
+        description = next(tool['description'] for tool in tools if tool['name'] == 'fdb_forms')
+        self.assertIn('try to complete any CAPTCHA through its normal interface', description)
+        self.assertIn('if unable, ask the person', description)
+        self.assertIn('The person submits', description)
+
     def test_letters_are_written_once_per_broker_and_respect_the_limit(self):
         self.person()
         self.assertEqual(len(tracker.prepare(self.state, 5)), 5)
@@ -71,7 +78,8 @@ class RequestTests(FdbCase):
         self.assertIn('data-copy="Sampleville">Copy locality', page)
         self.assertIn('data-copy="CA">Copy region', page)
         self.assertIn('data-copy="USA">Copy country or territory', page)
-        self.assertIn('do their CAPTCHA', page)
+        self.assertIn('try the CAPTCHA through its normal interface while you watch', page)
+        self.assertIn('Submit the request yourself', page)
         self.assertEqual(tracker.mark_sent(self.state, [request['ref']]), [request['ref']])
         self.assertEqual(self.state['requests'][request['ref']]['state'], 'sent')
         # A form address that is not a plain web address is never offered.

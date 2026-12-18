@@ -219,7 +219,7 @@ Then say: *"Use fuck_data_brokers to get me deleted from data brokers."*
 
 Your AI will ask who you are, fetch the broker list, write the letters, read the replies you give it, and write the answers. It is told to ask you before sending anything, never to invent your details, never to send an ID, and never to click a link from a broker.
 
-If your AI has a browser, it can fill in a broker's form while you watch. You still do the CAPTCHA and press submit yourself.
+If your AI has a browser, it can fill in a broker's form and try to complete a CAPTCHA through its normal interface while you watch. If it cannot complete the CAPTCHA, you can do it yourself. You press submit yourself.
 
 They used AI to build a file on you. Use AI to make them delete it.
 
@@ -242,7 +242,7 @@ A broker that refuses twice gets a final notice with seven days to act. After th
 
 - Send your street address, your birthday or your ID.
 - Click a link in a broker's email.
-- Get past a CAPTCHA for you.
+- Bypass a CAPTCHA or another access control.
 - Write to a broker twice with the same request.
 - Tell you that you are deleted when all it knows is that a letter was sent.
 

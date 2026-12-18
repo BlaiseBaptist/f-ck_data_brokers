@@ -20,7 +20,7 @@ What it does:
   5. Chases the ones that go quiet, and tells you where to complain.
 
 What it never does: send your ID, send your street address, click their links,
-get past a CAPTCHA for you, or believe a broker that says "we value your privacy".
+bypass a CAPTCHA, or believe a broker that says "we value your privacy".
 
 How the code is laid out, from the bottom up:
   errors, clock, laws, addresses    plain building blocks

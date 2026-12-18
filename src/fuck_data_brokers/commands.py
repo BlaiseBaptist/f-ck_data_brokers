@@ -256,7 +256,7 @@ def do_forms(state, limit=10, match=''):
         return
     print('\n' + str(len(waiting)) + (' broker insists' if len(waiting) == 1 else ' brokers insist') + ' on their own form. Of course they do.')
     print('Open this page. It has each form and your details ready to paste:\n  ' + pages.write_forms_page(state))
-    print('You press submit and you do the CAPTCHA. Then run "sent" with the references you finished (in the menu: "' + pages.MENU_SEND + '", then yes).')
+    print('An assistant may try the CAPTCHA through its normal interface while you watch; if it cannot, you can complete it. You press submit. Then run "sent" with the references you finished (in the menu: "' + pages.MENU_SEND + '", then yes).')
     print('If a form demands a photo of your ID, close the tab and run "noid" with its reference. The request carries on without it.')
     print('If the form fails, run "formproblem REF broken". To decline other required personal details, run "formproblem REF details".')
 
