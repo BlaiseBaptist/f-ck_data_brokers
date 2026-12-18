@@ -210,7 +210,8 @@ OFFER_TO_CHECK = (r'((?:^|(?<=[.!?;] ))if you\b[^.!?;]{0,200}?\b(?:send|reply|re
                   r'(?:your|the|that|this|those|these|its|their|any|a|an)(?: [\w\'’-]+){0,3}? '
                   r'(?:(?:phone |mobile |telephone )?numbers?|identifiers?|ids?|handles?|details|information|screenshots?|urls?|links?|copy|(?:e-?mail|postal|street|home|mailing) address(?:es)?)\b'
                   r'[^.!?;]{0,200}[.!?;] *)we(?: will|[\'’]ll) (?:also |then )?(?:check|search|investigate|review) '
-                  r'(?:(?:it|this|that|them|these|those)(?= *[.!?;]|$)|which campaign it belongs to\b|our systems(?= *[.!?;]|$))')
+                  r'(?:(?:it|this|that|them|these|those)(?= *[.!?;]|$)|which campaign it belongs to\b'
+                  r'|our systems(?: and process your request for any matching records)?(?= *[.!;]|$))')
 # "We have no record of receiving your request" is about the letter, not the person; "if no records are found, there is
 # nothing to delete" says what would happen. Neither says they hold nothing on you.
 NO_RECORD_OF_US = r'\bno (?:records?|trace) of (?:(?:your|the|a|an|any|this|our) )?(?:receiv|request|e-?mail|letter|message|correspondence|previous|prior|earlier)\w*\b[^.!?;]*|\bif\b[^,.!?;]*'

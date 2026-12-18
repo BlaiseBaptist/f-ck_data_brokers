@@ -639,6 +639,19 @@ class ReplyTests(FdbCase):
         self.assertEqual(replies.classify('Your email address cannot be found in our database. Your request remains open.'), 'received')
         self.assertEqual(replies.classify('We are checking other records. Please provide additional information.'), 'wants_details')
 
+    def test_a_longer_offer_to_check_a_new_identifier_needs_a_separate_no_match(self):
+        result = 'We have no record that we can associate with the information you provided, so there is nothing for us to delete. '
+        offer = ("If you would like us to check whether we hold data linked to your phone, please reply with your device's "
+                 "advertising identifier (on most Android phones: Settings > Google > Ads). ")
+        check = 'We will check our systems and process your request for any matching records.'
+        closing = ' Otherwise, we are considering this request closed.'
+        self.assertEqual(replies.classify(result + offer + check + closing), 'no_record')
+        for text in (offer + check + closing, result + check, result + 'Please provide your advertising identifier. ' + check,
+                     result + offer + check + ' Our investigation continues.',
+                     result + offer + check[:-1] + ' and recheck our archives.',
+                     result + offer + check + ' Your request remains open.'):
+            self.assertNotIn(replies.classify(text), ('done', 'no_record'), text)
+
     def test_an_offer_to_check_what_you_send_is_not_a_search_going_on(self):
         # The first two are from real replies: the check waits for a phone number or an advertising ID the person may never send.
         for text in ('On the basis of the details in your request, we hold no record that can be linked to you. If you received a promotional SMS on an '
